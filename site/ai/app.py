@@ -73,7 +73,8 @@ def require_token(authorization: str = Header(default="")) -> None:
     """Reject calls that don't carry the store's service token."""
     expected = settings().service_token
     given = authorization.removeprefix("Bearer ").strip()
-    if not expected or not hmac.compare_digest(given, expected):
+    # Bytes, not str: compare_digest raises on non-ASCII text, which would be a 500 instead of a 401.
+    if not expected or not hmac.compare_digest(given.encode(), expected.encode()):
         raise HTTPException(status_code=401, detail="unauthorized")
 
 

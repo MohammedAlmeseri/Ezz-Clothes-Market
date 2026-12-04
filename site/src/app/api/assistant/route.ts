@@ -44,7 +44,16 @@ export async function POST(request: NextRequest) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (rateLimited(ip)) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
 
-  const parsed = Body.safeParse(await request.json().catch(() => null));
+  // 12 messages of 600 characters fit well under 64 KB; refuse bigger bodies before reading them whole.
+  const text = await request.text();
+  if (text.length > 64_000) return NextResponse.json({ error: "invalid" }, { status: 413 });
+  let body: unknown = null;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    /* not JSON: rejected just below */
+  }
+  const parsed = Body.safeParse(body);
   if (!parsed.success || !isLocale(parsed.data.locale))
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   const locale = parsed.data.locale as Locale;

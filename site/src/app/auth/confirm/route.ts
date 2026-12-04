@@ -6,14 +6,14 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
+import { isLocale } from "@/lib/i18n/config";
+import { safePath } from "@/lib/safe-path";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
-  const rawNext = searchParams.get("next") ?? "/ar";
-  // Same-site paths only; browsers treat "/\evil.com" like "//evil.com".
-  const next =
-    rawNext.startsWith("/") && !rawNext.startsWith("//") && !rawNext.includes("\\") ? rawNext : "/ar";
-  const locale = next.split("/")[1] || "ar";
+  const next = safePath(searchParams.get("next"), "/ar");
+  const first = next.split("/")[1] ?? "";
+  const locale = isLocale(first) ? first : "ar";
   const supabase = await createClient();
 
   const code = searchParams.get("code");

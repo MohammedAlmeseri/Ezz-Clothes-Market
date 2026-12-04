@@ -110,3 +110,18 @@ def test_price_limit_is_a_hard_filter() -> None:
 def test_bad_tool_arguments_are_reported_not_raised() -> None:
     session = assistant.Session(locale="en")
     assert assistant.run_tool(session, "search_products", "{not json") == {"error": "invalid arguments"}
+
+
+def test_service_token_rejects_wrong_and_non_ascii_tokens(monkeypatch) -> None:
+    import pytest
+    from fastapi import HTTPException
+
+    import app
+    from izz_ai.config import Settings
+
+    monkeypatch.setattr(app, "settings", lambda: Settings("", "", "", "", "", "", "right-token"))
+    app.require_token("Bearer right-token")  # accepted: no exception
+    for bad in ("Bearer wrong", "Bearer عزز", ""):
+        with pytest.raises(HTTPException) as caught:
+            app.require_token(bad)
+        assert caught.value.status_code == 401

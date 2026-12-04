@@ -8,6 +8,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { SITE_URL } from "@/lib/env";
+import { safePath } from "@/lib/safe-path";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 
 export type FormState = {
@@ -21,12 +22,6 @@ export type FormState = {
 // -----------------------------
 // Helpers
 // -----------------------------
-/** Only same-site paths are allowed after sign-in (no open redirects). */
-function safeNext(value: FormDataEntryValue | null, locale: Locale): string {
-  const next = typeof value === "string" ? value : "";
-  return next.startsWith("/") && !next.startsWith("//") && !next.includes("\\") ? next : `/${locale}`;
-}
-
 function localeOf(formData: FormData): Locale {
   const value = String(formData.get("locale") ?? "ar");
   return isLocale(value) ? value : "ar";
@@ -131,7 +126,7 @@ export async function signIn(_prev: FormState, formData: FormData): Promise<Form
   const { error } = await supabase.auth.signInWithPassword({ email: email.data, password });
   if (error) return { status: "error", message: authErrorKey(error.code) };
   revalidatePath("/", "layout");
-  redirect(safeNext(formData.get("next"), locale));
+  redirect(safePath(formData.get("next"), `/${locale}`));
 }
 
 // -----------------------------

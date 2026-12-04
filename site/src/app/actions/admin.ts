@@ -43,8 +43,15 @@ export async function updateOrderStatus(_prev: AdminState, formData: FormData): 
     .single();
   if (!order || !NEXT_STATUSES[order.status as OrderStatus].includes(next)) return { status: "error" };
 
-  const { error } = await owner.supabase.from("orders").update({ status: next }).eq("id", orderId);
-  if (error) return { status: "error" };
+  // Only if the status is still the one checked above: two tabs, or a payment
+  // landing meanwhile, can't push the order through a transition it no longer allows.
+  const { data: moved, error } = await owner.supabase
+    .from("orders")
+    .update({ status: next })
+    .eq("id", orderId)
+    .eq("status", order.status)
+    .select("id");
+  if (error || !moved?.length) return { status: "error" };
   await owner.supabase.from("order_events").insert({
     order_id: orderId,
     actor_id: owner.userId,

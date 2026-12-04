@@ -6,10 +6,10 @@ import { createClient } from "@/lib/supabase/server";
 import { dayBounds } from "@/lib/orders";
 import { ORDER_STATUSES } from "@/lib/types";
 
-/** Quotes a CSV cell and defuses spreadsheet formulas (=, +, -, @). */
+/** Quotes a CSV cell and defuses spreadsheet formulas (=, +, -, @, tab, CR: OWASP CSV injection). */
 function cell(value: unknown): string {
   let text = value === null || value === undefined ? "" : String(value);
-  if (/^[=+\-@]/.test(text)) text = `'${text}`;
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
   return `"${text.replace(/"/g, '""')}"`;
 }
 
