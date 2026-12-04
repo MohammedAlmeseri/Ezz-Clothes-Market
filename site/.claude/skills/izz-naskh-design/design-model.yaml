@@ -1,0 +1,148 @@
+# Single source of truth for the IZZ / عز "C2 Naskh" design language.
+# Every value in SKILL.md, references/tokens.md and src/styles/tokens.css comes from here.
+name: "IZZ Naskh"
+philosophy: "A well-printed book for a clothing shop. Paper, ink and one burgundy, with a brass rule that marks what matters. Dignity (عز) through restraint: the clothes carry the colour, the page stays calm."
+primary_mode: "light"
+brand_domain: "Arabic-first clothing shop in Turkey; hoodies, sweatshirts, sweatpants, T-shirts"
+brand_type: "content-rich"
+mono_for_code: false
+mono_for_metrics: false
+
+primitives:
+  colors:
+    neutral:   # warm paper and ink, slightly red-tinted to sit with burgundy
+      50: "#FBF8F3"
+      100: "#F3EEE6"
+      200: "#E7DFD3"
+      300: "#D5CABA"
+      400: "#ADA092"
+      500: "#74675A"
+      600: "#66594F"
+      700: "#4D423C"
+      800: "#352C29"
+      900: "#231A1A"
+      950: "#160F10"
+    brand:     # burgundy; 500 is the wine used for prices and links on light
+      50: "#F7E9EB"
+      100: "#EBCCD0"
+      200: "#D49AA2"
+      300: "#B25E6A"
+      400: "#8E3442"
+      500: "#6E1F2B"
+      600: "#5A1A24"
+      700: "#47141D"
+      800: "#350F16"
+      900: "#240A0F"
+      950: "#16060A"
+    brass:     # the rule and the diamond only, never text on light
+      300: "#CDBB92"
+      400: "#B39C6B"
+      600: "#7A6638"
+    red:   { 50: "#FBEDEB", 300: "#F19084", 500: "#B42318", 900: "#4A1410" }
+    green: { 50: "#EDF5EF", 300: "#86C795", 500: "#2F6B3E", 900: "#16301D" }
+    amber: { 50: "#FBF3E4", 300: "#E2AE5C", 500: "#87540A", 900: "#3D2A0C" }
+  spacing: [0, 2, 4, 8, 12, 16, 24, 32, 48, 64, 96]
+  radii: [0, 4, 8, 12, 16, 999]
+
+tokens:
+  colors:
+    light:
+      background: "{neutral.100}"
+      surface1: "{neutral.50}"
+      surface2: "{neutral.200}"
+      surface3: "{neutral.50}"
+      border: "{neutral.200}"
+      border_visible: "{neutral.300}"
+      text1: "{neutral.900}"
+      text2: "{neutral.600}"
+      text3: "{neutral.500}"
+      text4: "{neutral.400}"
+      accent: "{brand.500}"
+      accent_strong: "{brand.600}"   # primary buttons, logo ground
+      accent_subtle: "{brand.50}"
+      rule: "{brass.400}"
+    dark:
+      background: "{neutral.950}"
+      surface1: "{neutral.900}"
+      surface2: "{neutral.800}"
+      surface3: "{neutral.800}"
+      border: "{neutral.800}"
+      border_visible: "{neutral.700}"
+      text1: "{neutral.100}"
+      text2: "{neutral.300}"
+      text3: "{neutral.400}"
+      text4: "{neutral.500}"
+      accent: "{brand.200}"
+      accent_strong: "{neutral.100}"  # off-white primary button with ink text on dark
+      accent_subtle: "{brand.900}"
+      rule: "{brass.300}"
+    # Status text: 500 on light, 300 on dark (all measured at 4.5:1 or more on their tints).
+    success: { light: "{green.500}", dark: "{green.300}" }
+    warning: { light: "{amber.500}", dark: "{amber.300}" }
+    error:   { light: "{red.500}",   dark: "{red.300}" }
+    success_bg: { light: "{green.50}", dark: "{green.900}" }
+    warning_bg: { light: "{amber.50}", dark: "{amber.900}" }
+    error_bg:   { light: "{red.50}",   dark: "{red.900}" }
+
+  spacing: { 2xs: 2, xs: 4, sm: 8, md: 16, lg: 24, xl: 32, 2xl: 48, 3xl: 64, 4xl: 96 }
+
+  radii:
+    element: 4      # checkboxes, small chips
+    control: 8      # buttons, inputs, size keys
+    component: 12   # cards, panels
+    container: 16   # dialogs, sheets, the hang tag
+    pill: 999       # colour swatches only
+
+  typography:
+    display: { family: "Amiri", weight: 700, line_height: 1.3 }        # logo, page titles, product names
+    body: { family: "Noto Naskh Arabic + Noto Serif (Latin)", weight: 400, line_height: 1.75 }
+    ui: { family: "Noto Sans Arabic + Noto Sans (Latin)", weight: 500, line_height: 1.45 }  # dashboard, figures, small controls
+    letter_spacing: 0   # always 0: Arabic letters must stay joined
+    scale:
+      display:    { size: "clamp(36px, 5vw, 56px)", line_height: 1.3,  font: display }
+      heading:    { size: "30px", line_height: 1.35, font: display }
+      subheading: { size: "21px", line_height: 1.45, font: display }
+      body:       { size: "17px", line_height: 1.75, font: body }
+      body_sm:    { size: "15px", line_height: 1.7,  font: body }
+      caption:    { size: "14px", line_height: 1.6,  font: ui }
+      label:      { size: "14px", line_height: 1.4,  font: ui, weight: 500 }
+
+  elevation:
+    strategy: "subtle"   # light: 1-3px diffused neutral shadows; dark: surface steps and hairlines only
+
+  motion:
+    personality: "smooth"
+    easing: "cubic-bezier(0.2, 0.7, 0.2, 1)"
+    duration_fast: "160ms"
+    duration_normal: "280ms"
+    signature: "the hang tag swings in from its hole and flips when size or colour changes"
+
+  hero_stage:
+    preset: "editorial-photo"
+    observed_style:
+      description: "A real product photo on calm paper; the headline sits on the empty side. No gradients, no glow."
+      where_used: ["home hero", "offer block"]
+    background: { medium: "absent", intensity: "subtle", safe_zone: "masked-for-text" }
+    hero: { subject: "photo-cutout", placement: "end" }
+    relation: { type: "shadow-only", bleed: 0 }
+
+  iconography:
+    observed_style:
+      description: "The C2 drafts carry no icons; the brand speaks through type and the brass rule."
+      stroke_weight: "regular"
+      corner_treatment: "soft"
+      fill_style: "outline"
+      form_language: "humanist"
+      visual_density: "minimal"
+    fallback_kit:
+      name: "Lucide"
+      weight: "1.5px stroke"
+      match_reasoning: "Thin rounded outlines stay quieter than the Naskh lettering; used sparingly at 18px in text colour."
+      package: "lucide-react"
+
+components:
+  button_primary: { source: "derived", background: "accent_strong", color: "surface1", radius: "control", padding: "12px 20px", font: "ui 15px 500" }
+  button_secondary: { source: "derived", background: "transparent", border: "border_visible", color: "text1", radius: "control" }
+  card_product: { source: "observed", background: "surface1", radius: "component", border: "border", photo_ratio: "4:5" }
+  hang_tag: { source: "observed", background: "accent_strong", color: "neutral.100", radius: "container", rule: "rule", hole: "background" }
+  input: { source: "derived", background: "surface3", border: "border_visible", radius: "control", min_height: "44px", font_size: "16px" }

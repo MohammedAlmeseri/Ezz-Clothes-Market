@@ -1,0 +1,611 @@
+/* =============================================================
+   Global styles: base elements and shared building blocks.
+   Only tokens from tokens.css are used here; component-specific
+   styles live in CSS modules next to each component.
+   All layout uses logical properties so Arabic (rtl) and English
+   or Turkish (ltr) mirror without extra rules.
+   ============================================================= */
+
+@import url("./tokens.css");
+
+/* -----------------------------
+   Base
+   ----------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-block-start: 88px; /* keeps anchors clear of the sticky header */
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background: var(--background);
+  color: var(--text1);
+  font-family: var(--font-body);
+  font-size: var(--body);
+  line-height: var(--body-lh);
+  letter-spacing: 0;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text1);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--display);
+  line-height: var(--display-lh);
+}
+
+h2 {
+  font-size: var(--heading);
+  line-height: var(--heading-lh);
+}
+
+h3 {
+  font-size: var(--subheading);
+  line-height: var(--subheading-lh);
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-position: from-font;
+  text-decoration-thickness: from-font;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: 0;
+}
+
+bdi {
+  unicode-bidi: isolate;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-element);
+}
+
+::selection {
+  background: var(--accent-subtle);
+  color: var(--text1);
+}
+
+/* -----------------------------
+   Layout helpers
+   ----------------------------- */
+.container {
+  width: min(var(--container), 100% - 2 * var(--space-md));
+  margin-inline: auto;
+}
+
+@media (width >= 720px) {
+  .container {
+    width: min(var(--container), 100% - 2 * var(--space-xl));
+  }
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-md);
+  inset-block-start: var(--space-sm);
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface1);
+  border-radius: var(--radius-control);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+.muted {
+  color: var(--text2);
+}
+
+.caption {
+  font-family: var(--font-ui);
+  font-size: var(--caption);
+  line-height: var(--caption-lh);
+  color: var(--text2);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* -----------------------------
+   The brass rule: the brand's one ornament
+   ----------------------------- */
+.rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--rule);
+}
+
+.rule::before,
+.rule::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: currentcolor;
+}
+
+.rule > span {
+  width: 9px;
+  height: 9px;
+  background: currentcolor;
+  rotate: 45deg;
+}
+
+/* -----------------------------
+   Buttons
+   ----------------------------- */
+.btn {
+  position: relative; /* holds the ripple and ink fill below */
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: var(--tap);
+  padding: 10px var(--space-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-family: var(--font-ui);
+  font-size: var(--body-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out,
+    scale 150ms ease-out;
+}
+
+.btn:not(:disabled, [aria-disabled="true"]):active {
+  scale: 0.96;
+}
+
+/* Ripple from the contact point: MotionLayer sets --rx/--ry/--rs and
+   flips data-ripple between a and b so every press replays it. */
+.btn::after {
+  content: "";
+  position: absolute;
+  left: var(--rx, 50%);
+  top: var(--ry, 50%);
+  z-index: -1;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-pill);
+  background: currentcolor;
+  opacity: 0;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.btn[data-ripple="a"]::after {
+  animation: ripple-a 600ms var(--ease);
+}
+
+.btn[data-ripple="b"]::after {
+  animation: ripple-b 600ms var(--ease);
+}
+
+@keyframes ripple-a {
+  from {
+    opacity: 0.25;
+    scale: 0;
+  }
+
+  to {
+    opacity: 0;
+    scale: var(--rs, 30);
+  }
+}
+
+@keyframes ripple-b {
+  from {
+    opacity: 0.25;
+    scale: 0;
+  }
+
+  to {
+    opacity: 0;
+    scale: var(--rs, 30);
+  }
+}
+
+/* Ink fill: grows from where the pointer entered (MotionLayer sets --x/--y/--d) */
+.btn-ink {
+  --ink-fill: var(--accent-strong-hover);
+}
+
+.btn-secondary.btn-ink {
+  --ink-fill: var(--accent-strong);
+}
+
+.btn-ink::before {
+  content: "";
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  z-index: -1;
+  width: var(--d, 320px);
+  height: var(--d, 320px);
+  border-radius: var(--radius-pill);
+  background: var(--ink-fill);
+  translate: -50% -50%;
+  scale: 0;
+  transition: scale 480ms var(--ease);
+  pointer-events: none;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent-strong);
+  color: var(--on-accent-strong);
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--border-visible);
+  color: var(--text1);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text1);
+  padding-inline: var(--space-sm);
+}
+
+.btn-danger {
+  background: var(--error-bg);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text1);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) ease-out;
+}
+
+@media (hover: hover) {
+  .btn-primary:not(:disabled):hover {
+    background: var(--accent-strong-hover);
+  }
+
+  .btn-secondary:not(:disabled):hover,
+  .btn-ghost:not(:disabled):hover,
+  .icon-btn:hover {
+    background: var(--surface2);
+  }
+
+  .btn-ink:hover::before {
+    scale: 1;
+  }
+
+  .btn-secondary.btn-ink:not(:disabled):hover {
+    border-color: var(--accent-strong);
+    background: transparent;
+    color: var(--on-accent-strong);
+  }
+}
+
+.btn-ink:focus-visible::before {
+  scale: 1;
+}
+
+.btn-secondary.btn-ink:focus-visible {
+  color: var(--on-accent-strong);
+}
+
+/* Product page on phones: room for the pinned buy bar, and the assistant
+   button lifts above it (it reads --float-offset). */
+@media (width < 960px) {
+  body:has([data-buy-bar]) {
+    --float-offset: 72px;
+
+    padding-block-end: var(--float-offset);
+  }
+}
+
+/* The site cursor (MotionLayer) replaces the system one, except in text fields */
+html.has-cursor,
+html.has-cursor :is(a, button, label, summary, [role="button"]) {
+  cursor: none;
+}
+
+html.has-cursor :is(input, textarea, [contenteditable]) {
+  cursor: text;
+}
+
+html.has-cursor select {
+  cursor: auto;
+}
+
+/* -----------------------------
+   Forms
+   ----------------------------- */
+.field {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.label {
+  font-family: var(--font-ui);
+  font-size: var(--label);
+  line-height: var(--label-lh);
+  font-weight: 500;
+  color: var(--text1);
+}
+
+.hint {
+  font-family: var(--font-ui);
+  font-size: var(--caption);
+  color: var(--text2);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px var(--space-md);
+  background: var(--surface3);
+  border: 1px solid var(--border-visible);
+  border-radius: var(--radius-control);
+  font-family: var(--font-ui);
+  font-size: 1rem; /* 16px keeps iOS from zooming the page */
+  color: var(--text1);
+  transition: border-color var(--duration-fast) ease-out;
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.input[aria-invalid="true"],
+.select[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-error {
+  font-family: var(--font-ui);
+  font-size: var(--caption);
+  color: var(--error);
+}
+
+.form-alert {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  font-family: var(--font-ui);
+  font-size: var(--body-sm);
+}
+
+.form-alert[data-tone="error"] {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.form-alert[data-tone="success"] {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+/* -----------------------------
+   Surfaces
+   ----------------------------- */
+.card {
+  background: var(--surface1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-component);
+  box-shadow: var(--shadow-1);
+}
+
+.panel {
+  padding: var(--space-lg);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 2px var(--space-sm);
+  border-radius: var(--radius-element);
+  font-family: var(--font-ui);
+  font-size: var(--caption);
+  font-weight: 500;
+  background: var(--surface2);
+  color: var(--text1);
+}
+
+.badge[data-tone="success"] {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge[data-tone="warning"] {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge[data-tone="error"] {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.badge[data-tone="accent"] {
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+/* Product photos: a hairline in pure black or white, never a tint. */
+.photo {
+  outline: 1px solid rgb(0 0 0 / 10%);
+  outline-offset: -1px;
+}
+
+[data-theme="dark"] .photo {
+  outline-color: rgb(255 255 255 / 10%);
+}
+
+/* -----------------------------
+   Prices
+   ----------------------------- */
+.price {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.price-old {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--text2);
+  text-decoration: line-through;
+}
+
+/* -----------------------------
+   Empty states and page headers
+   ----------------------------- */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-3xl) var(--space-md);
+  text-align: center;
+}
+
+.page-head {
+  display: grid;
+  gap: var(--space-sm);
+  padding-block: var(--space-2xl) var(--space-lg);
+}
+
+/* -----------------------------
+   Motion preference: movement is opt-out for people who ask
+   ----------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Set for one frame while the theme switches, so colours don't smear. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* -----------------------------
+   Setup notice and narrow pages
+   ----------------------------- */
+.setup {
+  min-height: 80dvh;
+  align-content: center;
+}
+
+.setup-logo {
+  width: 120px;
+  height: auto;
+  color: var(--accent-strong);
+}
+
+.narrow {
+  max-width: 460px;
+}

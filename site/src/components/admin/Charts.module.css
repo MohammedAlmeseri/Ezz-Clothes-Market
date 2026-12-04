@@ -1,0 +1,171 @@
+/* -----------------------------
+   Charts: thin marks, recessive grid, text in text tokens
+   ----------------------------- */
+.figure {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+}
+
+.title {
+  font-family: var(--font-ui);
+  font-size: var(--label);
+  font-weight: 500;
+  color: var(--text2);
+}
+
+.plot {
+  position: relative;
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: var(--radius-element);
+}
+
+.grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+
+.baseline {
+  stroke: var(--border-visible);
+  stroke-width: 1;
+}
+
+.line {
+  fill: none;
+  stroke: var(--chart-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.crosshair {
+  stroke: var(--border-visible);
+  stroke-dasharray: 3 3;
+}
+
+.marker {
+  fill: var(--chart-accent);
+  stroke: var(--surface1);
+  stroke-width: 2;
+}
+
+.axis {
+  fill: var(--text3);
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+
+.tooltip {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  font-family: var(--font-ui);
+}
+
+.tipLabel {
+  font-size: var(--caption);
+  color: var(--text2);
+}
+
+.tipValue {
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text1);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-family: var(--font-ui);
+  font-size: var(--caption);
+  color: var(--text2);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.keyCurrent,
+.keyPrevious {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.keyCurrent {
+  background: var(--chart-accent);
+}
+
+.keyPrevious {
+  background: var(--chart-context);
+}
+
+.pairs {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+}
+
+.pair {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.pair dt {
+  font-family: var(--font-ui);
+  font-size: var(--caption);
+  color: var(--text1);
+}
+
+.pair dd {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.barCurrent,
+.barPrevious {
+  display: block;
+  min-inline-size: 2px;
+  height: 12px;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+}
+
+.barCurrent {
+  background: var(--chart-accent);
+}
+
+.barPrevious {
+  background: var(--chart-context);
+}
+
+.barValue,
+.barValueMuted {
+  flex: none;
+  font-family: var(--font-ui);
+  font-size: var(--caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--text1);
+}
+
+.barValueMuted {
+  color: var(--text2);
+}

@@ -1,0 +1,29 @@
+/* Hallmark · custom (Presence family: C1 to C4) · genre editorial · signature: the عز mark at every size, then on a real product */
+/* critique: four calm siblings share one frame from board.css; only tokens, faces and the mark change */
+/* waive 38iii: each heading shows the name in that variant's own Arabic face, the point of the comparison */
+/* waive 58: a comparison board carries four identities, so more than 80 words per screen */
+
+:root {
+  --c1-bg: #F4F0E8; --c1-surface: #FBF9F4; --c1-ink: #1C1F1D; --c1-ink-2: #56594F; --c1-accent: #B39C6B; --c1-accent-text: #7A6638; --c1-deep: #1F3A33;
+  --c2-bg: #F3EEE6; --c2-surface: #FBF8F3; --c2-ink: #231A1A; --c2-ink-2: #5E5150; --c2-accent: #B39C6B; --c2-accent-text: #6E1F2B; --c2-deep: #5A1A24;
+  --c3-bg: #E9E1D3; --c3-surface: #F6F1E8; --c3-ink: #262421; --c3-ink-2: #5A554D; --c3-accent: #8A9A5B; --c3-accent-text: #4F5E31; --c3-deep: #2B2925;
+  --c4-bg: #EEEDE9; --c4-surface: #F9F8F5; --c4-ink: #1B2433; --c4-ink-2: #545B66; --c4-accent: #A7A9A4; --c4-accent-text: #4A5361; --c4-deep: #1B2433;
+}
+
+.d-c1 { --bg: var(--c1-bg); --surface: var(--c1-surface); --ink: var(--c1-ink); --ink-2: var(--c1-ink-2); --accent: var(--c1-accent); --accent-text: var(--c1-accent-text); --on-accent: var(--c1-bg); --deep: var(--c1-deep);
+  --display: "Aref Ruqaa", serif; --display-w: 700; --body: "Noto Sans Arabic", sans-serif; --num: "Noto Sans Arabic", sans-serif; --logo-ar: "Aref Ruqaa", serif; --logo-lat: "Noto Sans Arabic", sans-serif; }
+.d-c2 { --bg: var(--c2-bg); --surface: var(--c2-surface); --ink: var(--c2-ink); --ink-2: var(--c2-ink-2); --accent: var(--c2-accent); --accent-text: var(--c2-accent-text); --on-accent: var(--c2-bg); --deep: var(--c2-deep);
+  --display: "Amiri", serif; --display-w: 700; --body: "Noto Naskh Arabic", serif; --num: "Noto Naskh Arabic", serif; --logo-ar: "Amiri", serif; --logo-lat: "Amiri", serif; }
+.d-c3 { --bg: var(--c3-bg); --surface: var(--c3-surface); --ink: var(--c3-ink); --ink-2: var(--c3-ink-2); --accent: var(--c3-accent); --accent-text: var(--c3-accent-text); --on-accent: var(--c3-bg); --deep: var(--c3-deep);
+  --display: "El Messiri", sans-serif; --display-w: 600; --body: "Noto Sans Arabic", sans-serif; --num: "Noto Sans Arabic", sans-serif; --logo-ar: "El Messiri", sans-serif; --logo-lat: "El Messiri", sans-serif; --radius: 16px; }
+.d-c4 { --bg: var(--c4-bg); --surface: var(--c4-surface); --ink: var(--c4-ink); --ink-2: var(--c4-ink-2); --accent: var(--c4-accent); --accent-text: var(--c4-accent-text); --on-accent: var(--c4-bg); --deep: var(--c4-deep);
+  --display: "Aref Ruqaa", serif; --display-w: 700; --body: "Noto Sans Arabic", sans-serif; --num: "Noto Sans Arabic", sans-serif; --logo-ar: "Aref Ruqaa", serif; --logo-lat: "Noto Sans Arabic", sans-serif; --radius: 6px; }
+
+/* a fourth use: the horizontal lockup for the shop header */
+.lockup { height: 96px; padding: var(--space-4) var(--space-5); border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--hairline); display: grid; place-items: center; --lg-ink: var(--deep); --lg-accent: var(--accent-text); }
+.lockup svg { height: 100%; width: auto; }
+.what-changed { margin-top: var(--space-2); display: grid; gap: var(--space-1); color: var(--ink-2); font-size: .9375rem; }
+.what-changed li::before { content: "+ "; color: var(--accent-text); }
+.d-c2 .card-price { color: var(--accent-text); }
+.d-c3 .card, .d-c3 .post { border-radius: var(--radius); }
+.d-c4 .tag { border-radius: 999px 999px var(--radius) var(--radius); padding-top: var(--space-8); }

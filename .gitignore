@@ -1,0 +1,15 @@
+# -----------------------------
+# Repository root. The store's own rules are in site/.gitignore.
+# -----------------------------
+# Copy of the old shop: only needed once to build the seed (scripts/build_seed.py)
+/izz-original/
+# Local tool state and secrets
+/.hallmark/
+.claude/settings.local.json
+/.claude/
+.env*
+!.env.example
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

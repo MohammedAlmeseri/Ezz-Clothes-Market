@@ -1,0 +1,124 @@
+/* -----------------------------
+   Night window: always dark, whatever the site theme
+   ----------------------------- */
+@property --mx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 30%;
+}
+
+@property --my {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 45%;
+}
+
+.band {
+  --accent-strong: var(--brass-400);
+  --accent-strong-hover: var(--brass-300);
+  --on-accent-strong: var(--neutral-950);
+  --border-visible: var(--neutral-700);
+  --text1: var(--neutral-100);
+  --surface2: var(--neutral-800);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(72vh, 640px);
+  overflow: hidden;
+  background: var(--neutral-950);
+  color: var(--neutral-100);
+  transition:
+    --mx 500ms var(--ease),
+    --my 500ms var(--ease);
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.pane {
+  position: relative;
+}
+
+.img {
+  object-fit: cover;
+  filter: brightness(0.2) saturate(0.5);
+}
+
+/* The lit copy only shows inside a soft circle around the light */
+.lit {
+  mask-image: radial-gradient(circle 360px at var(--mx) var(--my), #000 25%, transparent 100%);
+}
+
+.lit .img {
+  filter: brightness(1.02) sepia(0.12);
+}
+
+/* Keeps the text side readable */
+.band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to left, rgb(22 15 16 / 90%), rgb(22 15 16 / 55%) 45%, transparent 75%);
+  pointer-events: none;
+}
+
+/* Start the light away from the text, which sits at the reading start */
+.band:dir(ltr) {
+  --mx: 70%;
+}
+
+.band:dir(ltr)::after {
+  background: linear-gradient(to right, rgb(22 15 16 / 90%), rgb(22 15 16 / 55%) 45%, transparent 75%);
+}
+
+.text {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+  padding-block: var(--space-3xl);
+}
+
+.title {
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 1.4rem + 3vw, 3.6rem);
+  color: var(--neutral-100);
+}
+
+.lede {
+  max-width: 34ch;
+  font-size: var(--subheading);
+  line-height: var(--subheading-lh);
+  color: color-mix(in oklab, var(--neutral-100) 75%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+@media (width < 900px) {
+  .window {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pane:nth-child(n + 4) {
+    display: none;
+  }
+
+  .band::after {
+    background: linear-gradient(to top, rgb(22 15 16 / 92%), rgb(22 15 16 / 40%) 70%);
+  }
+
+  .text {
+    align-self: end;
+  }
+}

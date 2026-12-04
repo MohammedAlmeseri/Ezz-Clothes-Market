@@ -1,0 +1,49 @@
+/* =============================================================
+   Draft 6 · Ink + Stitch + Night
+   Joins the three chosen drafts: Ink leads (hero, buttons, flight),
+   Stitch dresses what you shop with (cards, add button, tag), and
+   Night is one dark featured band instead of the whole site.
+   ============================================================= */
+
+/* -----------------------------
+   Night band: dark only inside this section
+   ----------------------------- */
+.night-band {
+  --fg: var(--paper);
+  --fg-2: color-mix(in oklab, var(--paper) 72%, transparent);
+  --accent: var(--brass);
+  --on-accent: var(--night);
+  min-height: min(72vh, 640px);
+  background: var(--night);
+}
+
+.night-band h2 {
+  font-size: clamp(36px, 4.6vw, 58px);
+}
+
+.night-band :focus-visible {
+  outline-color: var(--brass-light);
+}
+
+@media (width < 900px) {
+  .night-band {
+    min-height: 70vh;
+  }
+}
+
+/* -----------------------------
+   Stitch on the hang tag: a running stitch just inside its edge
+   ----------------------------- */
+.draft-stitch .tag::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1.5px dashed color-mix(in oklab, var(--brass) 80%, transparent);
+  border-radius: calc(var(--r-tag) - 6px);
+  pointer-events: none;
+}
+
+/* The add button spans the tag's width, so the tag and its button read as one */
+.tag-wrap .btn-sew {
+  width: 100%;
+}

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IZZ / عز: digital identity drafts</title>
+<meta name="description" content="Four brand identity drafts for IZZ, an Arabic clothing shop in Turkey: logo, colours, type, voice and sample uses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Lalezar&family=Noto+Kufi+Arabic:wght@500;800&family=Noto+Sans+Arabic:wght@400;500&family=Readex+Pro:wght@400;500;600&family=Reem+Kufi:wght@500;700&family=Rubik:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+
+<!-- Logo drafts, reused at every size with <use>. Colours come from the --lg-* tokens of the box they sit in. -->
+<svg class="sprite" aria-hidden="true">
+  <symbol id="logo-a" viewBox="0 0 320 320">
+    <rect x="10" y="10" width="300" height="300" rx="6" style="fill:var(--lg-paper);stroke:var(--lg-ink);stroke-width:8"/>
+    <rect x="26" y="26" width="268" height="268" rx="2" style="fill:none;stroke:var(--lg-ink);stroke-width:2"/>
+    <text x="160" y="172" text-anchor="middle" style="fill:var(--lg-ink);font-family:var(--logo-ar);font-size:140px;font-weight:800">عز</text>
+    <path d="M74 230H246" style="stroke:var(--lg-accent);stroke-width:6"/>
+    <text x="160" y="272" text-anchor="middle" style="fill:var(--lg-ink);font-family:var(--logo-lat);font-size:32px;font-weight:500">IZZ</text>
+  </symbol>
+  <symbol id="logo-a-mark" viewBox="0 0 320 320">
+    <rect x="10" y="10" width="300" height="300" rx="6" style="fill:var(--lg-paper);stroke:var(--lg-ink);stroke-width:14"/>
+    <text x="160" y="214" text-anchor="middle" style="fill:var(--lg-ink);font-family:var(--logo-ar);font-size:200px;font-weight:800">عز</text>
+  </symbol>
+
+  <symbol id="logo-b" viewBox="0 0 360 300">
+    <g transform="rotate(-6 180 150)">
+      <rect x="54" y="52" width="264" height="206" rx="44" style="fill:var(--lg-ink)"/>
+      <rect x="40" y="38" width="264" height="206" rx="44" style="fill:var(--lg-accent);stroke:var(--lg-paper);stroke-width:12"/>
+      <text x="172" y="182" text-anchor="middle" style="fill:var(--lg-ink);font-family:var(--logo-ar);font-size:150px">عز</text>
+      <text x="172" y="228" text-anchor="middle" style="fill:var(--lg-ink);font-family:var(--logo-ar);font-size:30px">IZZ</text>
+    </g>
+  </symbol>
+  <symbol id="logo-b-mark" viewBox="0 0 300 300">
+    <rect x="30" y="30" width="250" height="250" rx="60" style="fill:var(--lg-ink)"/>
+    <rect x="16" y="16" width="250" height="250" rx="60" style="fill:var(--lg-accent);stroke:var(--lg-paper);stroke-width:10"/>
+    <text x="141" y="196" text-anchor="middle" style="fill:var(--lg-ink);font-family:var(--logo-ar);font-size:170px">عز</text>
+  </symbol>
+
+  <symbol id="logo-c" viewBox="0 0 320 250">
+    <text x="160" y="150" text-anchor="middle" style="fill:var(--lg-ink);font-family:var(--logo-ar);font-size:156px;font-weight:700">عز</text>
+    <path d="M96 182H224" style="stroke:var(--lg-accent);stroke-width:2.5"/>
+    <text x="160" y="226" text-anchor="middle" style="fill:var(--lg-ink);font-family:var(--logo-lat);font-size:26px;font-weight:500">IZZ</text>
+  </symbol>
+  <symbol id="logo-c-mark" viewBox="0 0 300 300">
+    <text x="150" y="196" text-anchor="middle" style="fill:var(--lg-ink);font-family:var(--logo-ar);font-size:190px;font-weight:700">عز</text>
+    <path d="M96 236H204" style="stroke:var(--lg-accent);stroke-width:4"/>
+  </symbol>
+
+  <symbol id="logo-d" viewBox="0 0 320 270">
+    <text x="160" y="172" text-anchor="middle" style="fill:var(--lg-fill);stroke:var(--lg-accent);stroke-width:4;stroke-dasharray:9 6;stroke-linecap:round;stroke-linejoin:round;font-family:var(--logo-ar);font-size:170px;font-weight:600">عز</text>
+    <path d="M66 208H254" style="stroke:var(--lg-accent);stroke-width:3;stroke-dasharray:9 6;stroke-linecap:round"/>
+    <text x="160" y="250" text-anchor="middle" style="fill:var(--lg-ink);font-family:var(--logo-lat);font-size:26px;font-weight:500">IZZ</text>
+  </symbol>
+  <symbol id="logo-d-mark" viewBox="0 0 300 300">
+    <circle cx="150" cy="150" r="128" style="fill:none;stroke:var(--lg-accent);stroke-width:4;stroke-dasharray:9 6;stroke-linecap:round"/>
+    <text x="150" y="196" text-anchor="middle" style="fill:var(--lg-ink);font-family:var(--logo-ar);font-size:140px;font-weight:600">عز</text>
+  </symbol>
+</svg>
+
+<header class="board-head wrap">
+  <h1>IZZ / عز: digital identity drafts</h1>
+  <p class="lede">Four directions for the brand: logo, colours, type, voice and how each looks on a product card, an Instagram post and a hang tag. Pick one, or name the parts you want to combine.</p>
+  <nav class="jump" aria-label="Drafts">
+    <a href="#a">A Stamp <span lang="ar" dir="rtl">ختم</span></a>
+    <a href="#b">B Sticker <span lang="ar" dir="rtl">ملصق</span></a>
+    <a href="#c">C Presence <span lang="ar" dir="rtl">حضور</span></a>
+    <a href="presence.html">C family: 4 variants</a>
+    <a href="#d">D Stitch <span lang="ar" dir="rtl">غرزة</span></a>
+    <a href="#compare">Compare</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ A ============ -->
+<section class="draft d-a" id="a" aria-labelledby="a-title">
+  <div class="wrap">
+    <header class="draft-head">
+      <h2 id="a-title">A. Stamp <span lang="ar" dir="rtl">ختم</span></h2>
+      <p>A neighbourhood shop with clear prices: kraft paper, black ink and a red price stamp. Built around what the shop already promises, a price on every piece.</p>
+      <p class="traits">Direct, sturdy, honest</p>
+    </header>
+
+    <div class="logo-row">
+      <figure class="stage">
+        <svg class="logo-main" viewBox="0 0 320 320" role="img" aria-label="Draft A logo"><use href="#logo-a"/></svg>
+        <figcaption>Primary logo: the name stamped in a square frame</figcaption>
+      </figure>
+      <div class="logo-uses">
+        <figure><div class="avatar"><svg viewBox="0 0 320 320" aria-hidden="true"><use href="#logo-a-mark"/></svg></div><figcaption>WhatsApp and Instagram picture</figcaption></figure>
+        <figure><div class="reverse"><svg viewBox="0 0 320 320" aria-hidden="true"><use href="#logo-a"/></svg></div><figcaption>On dark</figcaption></figure>
+        <figure><div class="tiny"><svg viewBox="0 0 320 320" aria-hidden="true"><use href="#logo-a-mark"/></svg><svg viewBox="0 0 320 320" aria-hidden="true"><use href="#logo-a-mark"/></svg></div><figcaption>Browser icon, 32 and 16px</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="spec">
+        <h3>Colours</h3>
+        <ul class="swatches">
+          <li><span class="chip" style="background:var(--bg)"></span><b>Kraft paper</b><code>#EFE8DC</code><small>Backgrounds</small></li>
+          <li><span class="chip" style="background:var(--ink)"></span><b>Ink</b><code>#1D1B18</code><small>Text, logo</small></li>
+          <li><span class="chip" style="background:var(--accent)"></span><b>Stamp red</b><code>#B23A2A</code><small>Prices and offers only</small></li>
+          <li><span class="chip" style="background:var(--surface)"></span><b>Tag card</b><code>#FBF8F2</code><small>Cards, tags</small></li>
+        </ul>
+      </div>
+      <div class="spec">
+        <h3>Type</h3>
+        <p class="t-display" lang="ar" dir="rtl">حضور يشبهك</p>
+        <p class="t-latin">Wear your identity</p>
+        <p class="t-tr" lang="tr">Tarzını yansıt</p>
+        <p class="t-num">350 ₺ 760 ₺ 1000 ₺</p>
+        <p class="t-note">Noto Kufi Arabic for headlines, IBM Plex Sans Arabic for text, IBM Plex Mono for prices</p>
+      </div>
+      <div class="spec">
+        <h3>Voice</h3>
+        <ul class="voice" lang="ar" dir="rtl">
+          <li>تيشيرت سادة. 350 ₺. بلا مفاجآت</li>
+          <li>4 قطع بـ1000 ₺، يُحسب تلقائياً</li>
+          <li>أرسل اسم القطعة والمقاس، ونرد عليك بالتوفر</li>
+        </ul>
+        <p class="t-note">Short sentences, the price first, no adjectives</p>
+      </div>
+    </div>
+
+    <div class="apps">
+      <figure class="app">
+        <article class="card" lang="ar" dir="rtl">
+          <div class="card-photo"><img src="../izz-original/assets/catalog-35.webp" alt="Sage green plain T-shirt" loading="lazy"></div>
+          <div class="card-body">
+            <h4>تيشيرت سادة</h4>
+            <p class="card-color">أخضر هادئ</p>
+            <p class="card-price"><bdi>350 ₺</bdi></p>
+            <p class="card-offer">4 قطع بـ<bdi>1000 ₺</bdi></p>
+          </div>
+        </article>
+        <figcaption>Product card</figcaption>
+      </figure>
+      <figure class="app">
+        <div class="post" lang="ar" dir="rtl">
+          <img src="../izz-original/assets/catalog-27.webp" alt="" loading="lazy">
+          <p class="post-head">4 قطع<br>بـ<bdi>1000 ₺</bdi></p>
+          <p class="post-stamp">عرض</p>
+          <p class="post-foot">اطلب عبر واتساب</p>
+          <svg class="post-logo" viewBox="0 0 320 320" aria-hidden="true"><use href="#logo-a-mark"/></svg>
+        </div>
+        <figcaption>Instagram offer post</figcaption>
+      </figure>
+      <figure class="app">
+        <div class="tag" lang="ar" dir="rtl">
+          <span class="tag-hole"></span>
+          <svg class="tag-logo" viewBox="0 0 320 320" aria-hidden="true"><use href="#logo-a"/></svg>
+          <p class="tag-line">حضور يشبهك</p>
+          <p class="tag-size">المقاس <b>L</b></p>
+          <p class="tag-price"><bdi>350 ₺</bdi></p>
+        </div>
+        <figcaption>Hang tag</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ B ============ -->
+<section class="draft d-b" id="b" aria-labelledby="b-title">
+  <div class="wrap">
+    <header class="draft-head">
+      <h2 id="b-title">B. Sticker <span lang="ar" dir="rtl">ملصق</span></h2>
+      <p>Loud and young, made for the phone feed: the logo is a die-cut sticker and every offer is a sticker slapped on the photo. Speaks the dialect the site already uses.</p>
+      <p class="traits">Loud, playful, quick</p>
+    </header>
+
+    <div class="logo-row">
+      <figure class="stage">
+        <svg class="logo-main" viewBox="0 0 360 300" role="img" aria-label="Draft B logo"><use href="#logo-b"/></svg>
+        <figcaption>Primary logo: a die-cut sticker with a hard shadow</figcaption>
+      </figure>
+      <div class="logo-uses">
+        <figure><div class="avatar"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-b-mark"/></svg></div><figcaption>WhatsApp and Instagram picture</figcaption></figure>
+        <figure><div class="reverse"><svg viewBox="0 0 360 300" aria-hidden="true"><use href="#logo-b"/></svg></div><figcaption>On dark</figcaption></figure>
+        <figure><div class="tiny"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-b-mark"/></svg><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-b-mark"/></svg></div><figcaption>Browser icon, 32 and 16px</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="spec">
+        <h3>Colours</h3>
+        <ul class="swatches">
+          <li><span class="chip" style="background:var(--bg)"></span><b>Paper</b><code>#F6F3EC</code><small>Backgrounds</small></li>
+          <li><span class="chip" style="background:var(--ink)"></span><b>Ink</b><code>#141414</code><small>Text, shadows</small></li>
+          <li><span class="chip" style="background:var(--accent)"></span><b>Lime</b><code>#C6F24E</code><small>Stickers, never text</small></li>
+          <li><span class="chip" style="background:var(--surface)"></span><b>White</b><code>#FFFFFF</code><small>Die-cut edge, cards</small></li>
+        </ul>
+      </div>
+      <div class="spec">
+        <h3>Type</h3>
+        <p class="t-display" lang="ar" dir="rtl">حضور يشبهك</p>
+        <p class="t-latin">Wear your identity</p>
+        <p class="t-tr" lang="tr">Tarzını yansıt</p>
+        <p class="t-num">350 ₺ 760 ₺ 1000 ₺</p>
+        <p class="t-note">Lalezar for headlines and stickers, Readex Pro for everything else</p>
+      </div>
+      <div class="spec">
+        <h3>Voice</h3>
+        <ul class="voice" lang="ar" dir="rtl">
+          <li>3 تيشيرتات بـ1000 ₺. اختار ألوانك</li>
+          <li>قطعة عجبتك؟ ابعتلنا صورتها على واتساب</li>
+          <li>الهودي الأوفر سايز رجع بخمس ألوان</li>
+        </ul>
+        <p class="t-note">Spoken Levantine, like the current “خلّنا نتكلم”</p>
+      </div>
+    </div>
+
+    <div class="apps">
+      <figure class="app">
+        <article class="card" lang="ar" dir="rtl">
+          <div class="card-photo"><img src="../izz-original/assets/hoodie-embroidered-black-oversize-plain.webp" alt="Black oversize hoodie" loading="lazy"><span class="sticker"><bdi>760 ₺</bdi></span></div>
+          <div class="card-body">
+            <h4>هودي أوفر سايز</h4>
+            <p class="card-color">أسود</p>
+            <p class="card-price"><bdi>760 ₺</bdi> <s><bdi>800 ₺</bdi></s></p>
+          </div>
+        </article>
+        <figcaption>Product card</figcaption>
+      </figure>
+      <figure class="app">
+        <div class="post" lang="ar" dir="rtl">
+          <img src="../izz-original/assets/catalog-35.webp" alt="" loading="lazy">
+          <p class="post-head">3 تيشيرتات</p>
+          <p class="post-stamp">بـ<bdi>1000 ₺</bdi></p>
+          <p class="post-foot">ابعتلنا على واتساب</p>
+          <svg class="post-logo" viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-b-mark"/></svg>
+        </div>
+        <figcaption>Instagram offer post</figcaption>
+      </figure>
+      <figure class="app">
+        <div class="tag" lang="ar" dir="rtl">
+          <span class="tag-hole"></span>
+          <svg class="tag-logo" viewBox="0 0 360 300" aria-hidden="true"><use href="#logo-b"/></svg>
+          <p class="tag-line">حضور يشبهك</p>
+          <p class="tag-size">المقاس <b>L</b></p>
+          <p class="tag-price"><bdi>760 ₺</bdi></p>
+        </div>
+        <figcaption>Hang tag</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ C ============ -->
+<section class="draft d-c" id="c" aria-labelledby="c-title">
+  <div class="wrap">
+    <header class="draft-head">
+      <h2 id="c-title">C. Presence <span lang="ar" dir="rtl">حضور</span></h2>
+      <p>Grows out of what IZZ already has: the green and brass of the current mark and the line “حضور هادئ، طابع لا يُنسى”. The name عز means dignity, so the logo is written by hand in Ruqaa, calm and sure.</p>
+      <p class="traits">Calm, dignified, warm</p>
+    </header>
+
+    <div class="logo-row">
+      <figure class="stage">
+        <svg class="logo-main" viewBox="0 0 320 250" role="img" aria-label="Draft C logo"><use href="#logo-c"/></svg>
+        <figcaption>Primary logo: Ruqaa lettering over the brass rule from the current mark</figcaption>
+      </figure>
+      <div class="logo-uses">
+        <figure><div class="avatar"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-c-mark"/></svg></div><figcaption>WhatsApp and Instagram picture</figcaption></figure>
+        <figure><div class="reverse"><svg viewBox="0 0 320 250" aria-hidden="true"><use href="#logo-c"/></svg></div><figcaption>On light</figcaption></figure>
+        <figure><div class="tiny"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-c-mark"/></svg><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-c-mark"/></svg></div><figcaption>Browser icon, 32 and 16px</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="spec">
+        <h3>Colours</h3>
+        <ul class="swatches">
+          <li><span class="chip" style="background:var(--bg)"></span><b>Bone</b><code>#F4F0E8</code><small>Backgrounds</small></li>
+          <li><span class="chip" style="background:var(--deep)"></span><b>Deep green</b><code>#1F3A33</code><small>Logo ground, buttons</small></li>
+          <li><span class="chip" style="background:var(--accent)"></span><b>Brass</b><code>#B39C6B</code><small>Rules and details</small></li>
+          <li><span class="chip" style="background:var(--ink)"></span><b>Ink</b><code>#1C1F1D</code><small>Text</small></li>
+        </ul>
+      </div>
+      <div class="spec">
+        <h3>Type</h3>
+        <p class="t-display" lang="ar" dir="rtl">حضور يشبهك</p>
+        <p class="t-latin">Wear your identity</p>
+        <p class="t-tr" lang="tr">Tarzını yansıt</p>
+        <p class="t-num">350 ₺ 760 ₺ 1000 ₺</p>
+        <p class="t-note">Aref Ruqaa for the logo and big headlines only, Noto Sans Arabic for text</p>
+      </div>
+      <div class="spec">
+        <h3>Voice</h3>
+        <ul class="voice" lang="ar" dir="rtl">
+          <li>حضور هادئ، طابع لا يُنسى</li>
+          <li>قطع تختارها على ذوقك، بأسعار واضحة</li>
+          <li>نرتّب معك المقاس والتوصيل خطوة بخطوة</li>
+        </ul>
+        <p class="t-note">Standard Arabic, unhurried, from the current site</p>
+      </div>
+    </div>
+
+    <div class="apps">
+      <figure class="app">
+        <article class="card" lang="ar" dir="rtl">
+          <div class="card-photo"><img src="../izz-original/assets/hoodie-embroidered-white-oversize-plain.webp" alt="White oversize hoodie" loading="lazy"></div>
+          <div class="card-body">
+            <h4>هودي أوفر سايز</h4>
+            <p class="card-color">أبيض</p>
+            <p class="card-price"><bdi>760 ₺</bdi> <s><bdi>800 ₺</bdi></s></p>
+          </div>
+        </article>
+        <figcaption>Product card</figcaption>
+      </figure>
+      <figure class="app">
+        <div class="post" lang="ar" dir="rtl">
+          <img src="../izz-original/assets/hoodie-embroidered-burgundy-oversize-plain.webp" alt="" loading="lazy">
+          <p class="post-head">حضور هادئ</p>
+          <p class="post-stamp">هودي أوفر سايز، <bdi>760 ₺</bdi></p>
+          <p class="post-foot">للاستفسار عبر واتساب</p>
+          <svg class="post-logo" viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-c-mark"/></svg>
+        </div>
+        <figcaption>Instagram post</figcaption>
+      </figure>
+      <figure class="app">
+        <div class="tag" lang="ar" dir="rtl">
+          <span class="tag-hole"></span>
+          <svg class="tag-logo" viewBox="0 0 320 250" aria-hidden="true"><use href="#logo-c"/></svg>
+          <p class="tag-line">حضور يشبهك</p>
+          <p class="tag-size">المقاس <b>L</b></p>
+          <p class="tag-price"><bdi>760 ₺</bdi></p>
+        </div>
+        <figcaption>Hang tag</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ D ============ -->
+<section class="draft d-d" id="d" aria-labelledby="d-title">
+  <div class="wrap">
+    <header class="draft-head">
+      <h2 id="d-title">D. Stitch <span lang="ar" dir="rtl">غرزة</span></h2>
+      <p>The hoodies and sweatpants carry embroidered logos, “embroidered, not printed” as the catalog says. So the logo is sewn: a running stitch in orange thread on the navy the site already uses.</p>
+      <p class="traits">Crafted, friendly, everyday</p>
+    </header>
+
+    <div class="logo-row">
+      <figure class="stage">
+        <svg class="logo-main" viewBox="0 0 320 270" role="img" aria-label="Draft D logo"><use href="#logo-d"/></svg>
+        <figcaption>Primary logo: the name as a running stitch, the way it would be embroidered</figcaption>
+      </figure>
+      <div class="logo-uses">
+        <figure><div class="avatar"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-d-mark"/></svg></div><figcaption>WhatsApp and Instagram picture</figcaption></figure>
+        <figure><div class="reverse"><svg viewBox="0 0 320 270" aria-hidden="true"><use href="#logo-d"/></svg></div><figcaption>On light</figcaption></figure>
+        <figure><div class="tiny"><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-d-mark"/></svg><svg viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-d-mark"/></svg></div><figcaption>Browser icon, 32 and 16px</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="spec">
+        <h3>Colours</h3>
+        <ul class="swatches">
+          <li><span class="chip" style="background:var(--deep)"></span><b>Navy</b><code>#17233A</code><small>Logo ground, dark sections</small></li>
+          <li><span class="chip" style="background:var(--bg)"></span><b>Cotton</b><code>#F2EDE3</code><small>Backgrounds</small></li>
+          <li><span class="chip" style="background:var(--accent)"></span><b>Thread</b><code>#E2683C</code><small>Stitches, offers</small></li>
+          <li><span class="chip" style="background:var(--accent-text)"></span><b>Thread, dark</b><code>#A9431B</code><small>Accent as text on light</small></li>
+        </ul>
+      </div>
+      <div class="spec">
+        <h3>Type</h3>
+        <p class="t-display" lang="ar" dir="rtl">حضور يشبهك</p>
+        <p class="t-latin">Wear your identity</p>
+        <p class="t-tr" lang="tr">Tarzını yansıt</p>
+        <p class="t-num">350 ₺ 760 ₺ 1000 ₺</p>
+        <p class="t-note">Rubik for the logo and text in all three languages, Reem Kufi for headlines</p>
+      </div>
+      <div class="spec">
+        <h3>Voice</h3>
+        <ul class="voice" lang="ar" dir="rtl">
+          <li>مطرّز، مش مطبوع</li>
+          <li>هودي أوفر سايز بتسع ألوان، <bdi>800 ₺</bdi></li>
+          <li>نتأكد معك من المقاس قبل التوصيل</li>
+        </ul>
+        <p class="t-note">Plain and friendly, talks about how things are made</p>
+      </div>
+    </div>
+
+    <div class="apps">
+      <figure class="app">
+        <article class="card" lang="ar" dir="rtl">
+          <div class="card-photo"><img src="../izz-original/assets/hoodie-embroidered-navy-oversize-plain.webp" alt="Navy oversize hoodie" loading="lazy"></div>
+          <div class="card-body">
+            <h4>هودي أوفر سايز</h4>
+            <p class="card-color">كحلي</p>
+            <p class="card-price"><bdi>760 ₺</bdi> <s><bdi>800 ₺</bdi></s></p>
+          </div>
+        </article>
+        <figcaption>Product card</figcaption>
+      </figure>
+      <figure class="app">
+        <div class="post" lang="ar" dir="rtl">
+          <img src="../izz-original/assets/hoodie-embroidered-gray-oversize-plain.webp" alt="" loading="lazy">
+          <p class="post-head">مطرّز،<br>مش مطبوع</p>
+          <p class="post-stamp">هودي أوفر سايز <bdi>760 ₺</bdi></p>
+          <p class="post-foot">اطلب عبر واتساب</p>
+          <svg class="post-logo" viewBox="0 0 300 300" aria-hidden="true"><use href="#logo-d-mark"/></svg>
+        </div>
+        <figcaption>Instagram post</figcaption>
+      </figure>
+      <figure class="app">
+        <div class="tag" lang="ar" dir="rtl">
+          <span class="tag-hole"></span>
+          <svg class="tag-logo" viewBox="0 0 320 270" aria-hidden="true"><use href="#logo-d"/></svg>
+          <p class="tag-line">حضور يشبهك</p>
+          <p class="tag-size">المقاس <b>L</b></p>
+          <p class="tag-price"><bdi>760 ₺</bdi></p>
+        </div>
+        <figcaption>Hang tag</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="compare wrap" id="compare" aria-labelledby="compare-title">
+  <h2 id="compare-title">How they differ</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Draft</th><th scope="col">Feels</th><th scope="col">Strongest for</th><th scope="col">Watch out for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A Stamp</th><td>A local shop with honest prices</td><td>Price-led offers like 4 for 1000 ₺</td><td>Can look cheap next to 800 ₺ hoodies if the red is overused</td></tr>
+        <tr><th scope="row">B Sticker</th><td>Young, loud, fun</td><td>Getting noticed on Instagram and TikTok</td><td>Tiring over time, hardest to look premium</td></tr>
+        <tr><th scope="row">C Presence</th><td>Calm and dignified, close to today</td><td>Trust and higher prices; smallest change for customers</td><td>Quiet in a busy feed; Ruqaa needs care at small sizes</td></tr>
+        <tr><th scope="row">D Stitch</th><td>Made with care, friendly</td><td>The embroidered winter line, a story no other shop has</td><td>The stitch must stay big enough to read on a phone</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="notes">All fonts are free Google Fonts. Logos here are typeset drafts: the chosen one gets redrawn as clean vector letters before printing. Product photos are the shop’s current images. Prices and offers come from the current catalog.</p>
+</section>
+
+</main>
+</body>
+</html>

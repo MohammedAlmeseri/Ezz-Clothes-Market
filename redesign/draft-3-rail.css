@@ -1,0 +1,211 @@
+/* =============================================================
+   Draft 3 · علّاقة Rail
+   A brass clothes rail across the hero. Pieces hang on strings and sway;
+   the pointer brushes them like a hand passing along the rail.
+   ============================================================= */
+
+.draft-rail {
+  --bg: var(--paper);
+}
+
+/* -----------------------------
+   Hero: the rail and its hangers (draft-3-rail.js swings them)
+   ----------------------------- */
+.hero-rail {
+  align-items: end;
+  min-height: min(92vh, 820px);
+  background: linear-gradient(var(--paper-sunk), var(--paper) 70%);
+}
+
+.rail {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 62%;
+}
+
+.rail-bar {
+  position: absolute;
+  inset: 36px 4% auto;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(var(--brass-light), var(--brass) 60%, #8f7b50);
+  box-shadow: 0 3px 6px rgb(35 26 26 / 0.2);
+}
+
+.rail-bar::before,
+.rail-bar::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--brass);
+}
+
+.rail-bar::before {
+  inset-inline-start: -8px;
+}
+
+.rail-bar::after {
+  inset-inline-end: -8px;
+}
+
+.hangers {
+  position: absolute;
+  inset: 39px 6% 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hangers li {
+  display: grid;
+  justify-items: center;
+  width: clamp(96px, 12vw, 160px);
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+
+/* The string from the rail to the tag hole */
+.hangers li::before {
+  content: "";
+  width: 1.5px;
+  height: var(--string, 46px);
+  background: var(--ink-3);
+}
+
+.hangers li:nth-child(2n) {
+  --string: 84px;
+}
+
+.hangers li:nth-child(3n) {
+  --string: 62px;
+}
+
+.hangers img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  padding: 7px;
+  border-radius: 12px;
+  background: var(--paper-raised);
+  box-shadow: 0 14px 28px rgb(35 26 26 / 0.18);
+}
+
+@media (width < 760px) {
+  .rail {
+    height: 300px;
+  }
+
+  .hangers li {
+    width: 19vw;
+  }
+
+  .hangers li:nth-child(n + 5) {
+    display: none;
+  }
+
+  .hero-rail {
+    min-height: 0;
+    padding-block-start: 330px;
+  }
+}
+
+/* -----------------------------
+   Tug press: pulled down by its string, springs back up
+   ----------------------------- */
+.btn-tug {
+  transition:
+    transform 520ms var(--ease-spring),
+    background-color 200ms var(--ease-out);
+}
+
+.btn-tug:active {
+  transform: translateY(5px) scaleY(0.96);
+  transition-duration: 80ms;
+}
+
+/* -----------------------------
+   The spotlight tag hangs on a string too
+   ----------------------------- */
+.draft-rail .tag-wrap {
+  padding-block-start: 44px;
+}
+
+.draft-rail .tag::before {
+  content: "";
+  position: absolute;
+  inset-block-end: calc(100% - 26px);
+  inset-inline-start: calc(50% - 1px);
+  width: 2px;
+  height: 70px;
+  background: var(--ink-3);
+}
+
+.draft-rail .tag {
+  will-change: transform;
+}
+
+/* Cards swing a little from their top edge when hovered */
+@media (hover: hover) {
+  .draft-rail .card {
+    transform-origin: 50% 0;
+    transition: transform 600ms var(--ease-spring);
+  }
+
+  .draft-rail .card:hover {
+    transform: rotate(-1.2deg);
+  }
+}
+
+/* -----------------------------
+   The mini tag that flies to the order list, and the pill swinging on landing
+   ----------------------------- */
+.fly-tag {
+  display: block;
+  width: 26px;
+  height: 36px;
+  border-radius: 5px;
+  background: var(--burgundy);
+  box-shadow: 0 6px 12px rgb(0 0 0 / 0.2);
+  animation: fly-tag 700ms var(--ease-out);
+}
+
+.fly-tag::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: 5px auto 0;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+@keyframes fly-tag {
+  50% {
+    rotate: -30deg;
+  }
+}
+
+.cart-pill.swing {
+  transform-origin: 50% 0;
+  animation: pill-swing 800ms var(--ease-out);
+}
+
+@keyframes pill-swing {
+  25% {
+    rotate: 8deg;
+  }
+
+  50% {
+    rotate: -5deg;
+  }
+
+  75% {
+    rotate: 2deg;
+  }
+}

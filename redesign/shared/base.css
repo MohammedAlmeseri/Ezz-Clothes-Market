@@ -1,0 +1,970 @@
+/* =============================================================
+   Shared base for the 5 redesign drafts: C2 Naskh tokens, layout,
+   the hang tag, product cards, order-list peek, buttons with
+   contact-point ripple, and the motion pause control.
+   Each draft's own file adds its background and motion character.
+   ============================================================= */
+
+/* -----------------------------
+   Tokens (from site/src/styles/tokens.css)
+   ----------------------------- */
+:root {
+  --paper: #f3eee6;
+  --paper-raised: #fbf8f3;
+  --paper-sunk: #e7dfd3;
+  --line: #d5caba;
+  --ink: #231a1a;
+  --ink-2: #66594f;
+  --ink-3: #74675a;
+  --burgundy: #5a1a24;
+  --wine: #6e1f2b;
+  --brass: #b39c6b;
+  --brass-light: #cdbb92;
+  --night: #160f10;
+  --night-raised: #231a1a;
+  --success: #2f6b3e;
+  --font-display: "Amiri", serif;
+  --font-body: "Noto Naskh Arabic", serif;
+  --font-ui: "Noto Sans Arabic", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --r-control: 8px;
+  --r-card: 12px;
+  --r-tag: 16px;
+  --container: 1200px;
+
+  /* Each draft sets these */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-2: var(--ink-2);
+  --surface: var(--paper-raised);
+  --accent: var(--burgundy);
+  --on-accent: var(--paper);
+}
+
+/* -----------------------------
+   Base
+   ----------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(var(--container), 100% - 32px);
+  margin-inline: auto;
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* -----------------------------
+   Draft switcher strip (prototype only)
+   ----------------------------- */
+.draftbar {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 16px;
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+.draftbar nav {
+  display: flex;
+  gap: 4px;
+}
+
+.draftbar a {
+  padding: 2px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+  opacity: 0.75;
+}
+
+.draftbar a[aria-current="page"] {
+  background: var(--paper);
+  color: var(--night);
+  opacity: 1;
+}
+
+/* -----------------------------
+   Header
+   ----------------------------- */
+.site-head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-block-end: 1px solid color-mix(in oklab, var(--fg) 10%, transparent);
+}
+
+.site-head .wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+}
+
+.site-head nav {
+  display: flex;
+  gap: 4px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+}
+
+.site-head nav a {
+  padding: 6px 12px;
+  border-radius: var(--r-control);
+  text-decoration: none;
+  color: var(--fg-2);
+}
+
+.cart-pill {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding-inline: 14px;
+  border: 1px solid color-mix(in oklab, var(--fg) 20%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cart-count {
+  min-width: 22px;
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.cart-count.bump {
+  animation: bump 420ms var(--ease-spring);
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+@media (width < 760px) {
+  .site-head nav {
+    display: none;
+  }
+}
+
+/* -----------------------------
+   Buttons: press scale + ripple from the exact contact point
+   ----------------------------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: color-mix(in oklab, var(--fg) 25%, transparent);
+  color: var(--fg);
+}
+
+/* The ripple: app.js places it at the exact contact point (left/top in px). */
+.btn .ripple {
+  position: absolute;
+  z-index: -1;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0.25;
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple 600ms var(--ease-out) forwards;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(var(--s, 30));
+    opacity: 0;
+  }
+}
+
+/* -----------------------------
+   Hero (each draft paints its own background layer behind it)
+   ----------------------------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: min(88vh, 780px);
+  padding-block: 64px 80px;
+}
+
+.hero > :first-child:not(.wrap) {
+  z-index: -1;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-text {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.hero-text.center {
+  justify-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6.4vw, 80px);
+  line-height: 1.25;
+}
+
+.hero-text p {
+  max-width: 34ch;
+  font-size: 19px;
+  color: var(--fg-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block-start: 8px;
+}
+
+.hero-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-tag);
+  overflow: hidden;
+  background: var(--paper-sunk);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (width < 900px) {
+  .hero {
+    min-height: 0;
+    padding-block: 40px 56px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .hero-photo {
+    max-height: 420px;
+    aspect-ratio: auto;
+  }
+}
+
+/* Something flying to the order list (app.js moves .flyer along an arc) */
+.flyer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.flyer > * {
+  translate: -50% -50%;
+}
+
+/* -----------------------------
+   How to order
+   ----------------------------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.step {
+  display: grid;
+  gap: 6px;
+  padding: 24px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.step span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.step h3 {
+  font-size: 22px;
+}
+
+.step p {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  color: var(--fg-2);
+}
+
+@media (width < 760px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* -----------------------------
+   Sections
+   ----------------------------- */
+.section {
+  padding-block: 72px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-block-end: 28px;
+}
+
+.section-head h2 {
+  font-size: 32px;
+}
+
+.eyebrow-free {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--fg-2);
+}
+
+/* Scroll reveal (app.js adds .in) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* -----------------------------
+   Product cards: back photo on hover
+   ----------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width < 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.card {
+  position: relative;
+  display: grid;
+  background: var(--surface);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 300ms var(--ease-out);
+}
+
+.card-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--paper-sunk);
+  overflow: hidden;
+}
+
+.card-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 900ms var(--ease-out);
+}
+
+.card-photo .back {
+  opacity: 0;
+}
+
+.card-body {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px 16px;
+}
+
+.card-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--fg-2);
+}
+
+.card-price {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-price s {
+  margin-inline-start: 6px;
+  color: var(--fg-2);
+  font-weight: 400;
+}
+
+.dots {
+  display: inline-flex;
+}
+
+.dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--fg) 25%, transparent);
+}
+
+.dots i + i {
+  margin-inline-start: -3px;
+}
+
+.card-offer {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .card:hover .back {
+    opacity: 1;
+  }
+
+  .card:hover .card-photo img {
+    transform: scale(1.03);
+  }
+}
+
+/* -----------------------------
+   Product spotlight: photo + the interactive hang tag (kept in every draft)
+   ----------------------------- */
+.spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+@media (width < 900px) {
+  .spotlight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.spot-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-tag);
+  overflow: hidden;
+  background: var(--paper-sunk);
+}
+
+.spot-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 400ms var(--ease-out);
+}
+
+.spot-photo .angle {
+  opacity: 0;
+}
+
+.spot-photo:hover .angle {
+  opacity: 1;
+}
+
+.tag-wrap {
+  display: grid;
+  gap: 16px;
+  justify-items: stretch;
+}
+
+.tag {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 52px 24px 26px;
+  border-radius: var(--r-tag);
+  background: var(--tag-color, var(--burgundy));
+  color: var(--tag-ink, var(--paper));
+  text-align: center;
+  box-shadow:
+    0 2px 4px rgb(35 26 26 / 0.08),
+    0 18px 40px rgb(35 26 26 / 0.16);
+  transform-origin: 50% 22px;
+  transition:
+    background-color 380ms var(--ease-out),
+    color 380ms var(--ease-out);
+  animation: swing-in 1100ms var(--ease-out) both;
+}
+
+.tag.flip {
+  animation: tag-flip 520ms var(--ease-out);
+}
+
+@keyframes swing-in {
+  0% {
+    opacity: 0;
+    rotate: -9deg;
+  }
+
+  40% {
+    opacity: 1;
+    rotate: 4deg;
+  }
+
+  70% {
+    rotate: -1.5deg;
+  }
+
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes tag-flip {
+  0% {
+    rotate: 0deg;
+  }
+
+  30% {
+    rotate: 3deg;
+  }
+
+  65% {
+    rotate: -1.5deg;
+  }
+}
+
+.tag-hole {
+  position: absolute;
+  inset-block-start: 18px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+.tag-logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1;
+}
+
+.tag-rule {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 120px;
+  color: var(--brass);
+}
+
+.tag-rule::before,
+.tag-rule::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: currentcolor;
+}
+
+.tag-rule span {
+  width: 8px;
+  height: 8px;
+  background: currentcolor;
+  rotate: 45deg;
+}
+
+.tag-label {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.swatches {
+  display: flex;
+  gap: 10px;
+}
+
+.swatches button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+  transition: transform 180ms var(--ease-spring);
+}
+
+.swatches button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--tag-color),
+    0 0 0 4px currentcolor;
+}
+
+.swatches button:active {
+  transform: scale(0.88);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  cursor: pointer;
+  transition: transform 150ms var(--ease-out);
+}
+
+.stepper button:active {
+  transform: scale(0.9);
+}
+
+.size {
+  min-width: 3ch;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.size.roll {
+  animation: roll 300ms var(--ease-out);
+}
+
+@keyframes roll {
+  from {
+    opacity: 0;
+    transform: rotateX(80deg);
+  }
+}
+
+.sizes-row {
+  display: flex;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+.sizes-row span[data-out] {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.sizes-row span[data-on] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tag-price {
+  padding-block-start: 12px;
+  border-block-start: 2px solid var(--brass);
+  font-family: var(--font-ui);
+  font-size: 24px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.tag-price s {
+  margin-inline-start: 8px;
+  font-size: 15px;
+  opacity: 0.7;
+}
+
+/* -----------------------------
+   Order-list peek (slides in when something is added)
+   ----------------------------- */
+.peek {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-start: 20px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  border-radius: var(--r-card);
+  background: var(--night-raised);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.25);
+  transform: translateY(140%);
+  transition: transform 450ms var(--ease-spring);
+}
+
+.peek.show {
+  transform: none;
+}
+
+.peek img {
+  width: 44px;
+  height: 55px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+/* -----------------------------
+   Offer ticker
+   ----------------------------- */
+.ticker {
+  overflow: hidden;
+  border-block: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
+  font-family: var(--font-display);
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 48px;
+  padding-block: 12px;
+  animation: ticker 28s linear infinite;
+}
+
+.ticker-track span::after {
+  content: "◆";
+  margin-inline-start: 48px;
+  color: var(--brass);
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* -----------------------------
+   Footer
+   ----------------------------- */
+.site-foot {
+  padding-block: 40px;
+  border-block-start: 1px solid color-mix(in oklab, var(--fg) 12%, transparent);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  color: var(--fg-2);
+}
+
+.site-foot .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* -----------------------------
+   Motion pause control (WCAG 2.2.2: moving content can be paused)
+   ----------------------------- */
+.motion-toggle {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 70;
+  min-height: 40px;
+  padding-inline: 14px;
+  border: 1px solid color-mix(in oklab, var(--fg) 25%, transparent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

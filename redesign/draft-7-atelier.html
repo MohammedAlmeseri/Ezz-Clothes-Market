@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IZZ redesign 7: Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500&family=Noto+Sans+Arabic:wght@400;500&display=swap">
+<!-- Builds on draft 6 (Ink + Stitch + Night); draft-7-atelier.css adds the deck, field and cursor -->
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="draft-1-stitch.css">
+<link rel="stylesheet" href="draft-5-night.css">
+<link rel="stylesheet" href="draft-4-ink.css">
+<link rel="stylesheet" href="draft-6-combined.css">
+<link rel="stylesheet" href="draft-7-atelier.css">
+</head>
+<body class="draft-ink draft-stitch">
+  <!-- Page-wide background: cross-stitches that react to the cursor and to taps -->
+  <canvas class="stitch-field" aria-hidden="true" data-field></canvas>
+
+  <div class="draftbar" dir="ltr">
+    <span>IZZ redesign · draft 7 · Atelier (مشغل)</span>
+    <nav aria-label="Drafts"><a href="draft-1-stitch.html">1</a><a href="draft-2-drape.html">2</a><a href="draft-3-rail.html">3</a><a href="draft-4-ink.html">4</a><a href="draft-5-night.html">5</a><a href="draft-6-combined.html">6</a><a href="draft-7-atelier.html" aria-current="page">7</a><a href="draft-8-calm.html">8</a><a href="index.html">All drafts</a></nav>
+  </div>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="#"><span>عز</span></a>
+      <nav aria-label="القائمة">
+        <a href="#collection">المتجر</a>
+        <a href="#steps">كيف تطلب</a>
+        <a href="#foot">تواصل معنا</a>
+      </nav>
+      <button class="cart-pill" type="button">قائمة الطلب <span class="cart-count" data-count>0</span></button>
+    </div>
+  </header>
+
+  <main>
+  <!-- Hero: the ink mark behind, a deck of pieces that tilts toward the cursor -->
+  <section class="hero hero-ink hero-atelier">
+    <svg class="ink-mark" aria-hidden="true" data-ink-mark></svg>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 class="ink-title"><span>حضور</span> <span>هادئ،</span><br><span>طابع</span> <span>لا</span> <span>يُنسى</span></h1>
+        <p class="reveal">مطرّز، مش مطبوع. هوديز وتيشيرتات وبناطيل على ذوقك، بأسعار واضحة.</p>
+        <div class="actions reveal">
+          <a class="btn btn-primary btn-ink magnetic" href="#collection">تسوّق المجموعة</a>
+          <a class="btn btn-ghost btn-ink magnetic" href="#spotlight">جرّب البطاقة</a>
+        </div>
+      </div>
+      <div class="deck reveal" data-deck role="group" aria-label="قطع من المجموعة"></div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>3 تيشيرتات بـ1000 ₺</span><span>4 قطع بـ1000 ₺</span><span>توصيل داخل تركيا</span><span>مطرّز، مش مطبوع</span>
+    <span>3 تيشيرتات بـ1000 ₺</span><span>4 قطع بـ1000 ₺</span><span>توصيل داخل تركيا</span><span>مطرّز، مش مطبوع</span>
+  </div></div>
+
+  <section class="section" id="collection">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>المجموعة</h2>
+        <p class="eyebrow-free">مرّر على القطعة لترى ظهرها</p>
+      </div>
+      <ul class="grid" data-grid></ul>
+    </div>
+  </section>
+
+  <section class="section spot-section" id="spotlight">
+    <div class="wrap spotlight">
+      <div class="spot-photo reveal" data-spot-photo></div>
+      <div class="tag-wrap">
+        <h2>هودي أوفر سايز</h2>
+        <p class="eyebrow-free">اختر اللون فيتغيّر لون البطاقة كلها، وقلّب المقاس بالأسهم</p>
+        <div class="tag" data-tag role="group" aria-label="بطاقة القطعة: اختر اللون والمقاس"></div>
+        <button class="btn btn-primary btn-sew" type="button" data-add>أضف إلى قائمة الطلب</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="wrap steps">
+      <div class="step reveal"><span>1</span><h3>اختر قطعتك</h3><p>اللون والمقاس من بطاقتها.</p></div>
+      <div class="step reveal"><span>2</span><h3>راجع قائمة طلبك</h3><p>العروض تُطبّق تلقائيًا.</p></div>
+      <div class="step reveal"><span>3</span><h3>ادفع بالبطاقة</h3><p>ونراسلك عند الشحن.</p></div>
+    </div>
+  </section>
+
+  <!-- Closing band: the night window, now the last thing before the footer -->
+  <section class="hero hero-night night-band" data-spotlight aria-labelledby="window-title">
+    <div class="window" aria-hidden="true">
+      <img src="../site/public/products/hoodie-embroidered-navy-oversize-plain.webp" alt="">
+      <img src="../site/public/products/catalog-35.webp" alt="">
+      <img src="../site/public/products/hoodie-embroidered-burgundy-oversize-plain.webp" alt="">
+      <img src="../site/public/products/sweat-croc-white-depth.webp" alt="">
+      <img src="../site/public/products/pants-adjustable-gray.webp" alt="">
+    </div>
+    <div class="window lit" aria-hidden="true">
+      <img src="../site/public/products/hoodie-embroidered-navy-oversize-plain.webp" alt="">
+      <img src="../site/public/products/catalog-35.webp" alt="">
+      <img src="../site/public/products/hoodie-embroidered-burgundy-oversize-plain.webp" alt="">
+      <img src="../site/public/products/sweat-croc-white-depth.webp" alt="">
+      <img src="../site/public/products/pants-adjustable-gray.webp" alt="">
+    </div>
+    <div class="wrap hero-text reveal">
+      <h2 id="window-title">الواجهة بعد الإغلاق</h2>
+      <p>محتار بين لونين؟ راسلنا على واتساب ونختار معك.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-light" href="#foot">راسلنا على واتساب</a>
+        <a class="btn btn-ghost btn-light" href="#collection">عُد إلى المجموعة</a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-foot" id="foot"><div class="wrap"><span>عز · حضور يشبهك</span><span>واتساب ‎+90 538 071 80 76</span></div></footer>
+
+  <div class="peek" data-peek role="status" aria-live="polite"></div>
+  <button class="motion-toggle" type="button" data-motion-toggle>❚❚ أوقف الحركة</button>
+
+  <script src="shared/data.js"></script>
+  <script src="shared/logo.js"></script>
+  <script src="shared/app.js"></script>
+  <script src="draft-5-night.js"></script>
+  <script src="draft-4-ink.js"></script>
+  <script src="draft-7-atelier.js"></script>
+</body>
+</html>

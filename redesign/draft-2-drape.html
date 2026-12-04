@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IZZ redesign 2/5: Drape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500&family=Noto+Sans+Arabic:wght@400;500&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="draft-2-drape.css">
+</head>
+<body class="draft-drape">
+  <div class="draftbar" dir="ltr">
+    <span>IZZ redesign · draft 2 of 5 · Drape (قماش)</span>
+    <nav aria-label="Drafts"><a href="draft-1-stitch.html">1</a><a href="draft-2-drape.html" aria-current="page">2</a><a href="draft-3-rail.html">3</a><a href="draft-4-ink.html">4</a><a href="draft-5-night.html">5</a><a href="draft-6-combined.html">6</a><a href="draft-7-atelier.html">7</a><a href="draft-8-calm.html">8</a><a href="index.html">All drafts</a></nav>
+  </div>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="#"><span>عز</span></a>
+      <nav aria-label="القائمة">
+        <a href="#collection">المتجر</a>
+        <a href="#steps">كيف تطلب</a>
+        <a href="#foot">تواصل معنا</a>
+      </nav>
+      <button class="cart-pill" type="button">قائمة الطلب <span class="cart-count" data-count>0</span></button>
+    </div>
+  </header>
+
+  <main>
+  <section class="hero hero-drape">
+    <svg class="fabric" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 800 500">
+      <!-- Vertical folds: noise stretched tall (low y frequency), slowly breathing -->
+      <filter id="folds-light" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.0016" numOctaves="2" seed="7">
+          <animate attributeName="baseFrequency" dur="18s" values="0.011 0.0016;0.0135 0.0022;0.011 0.0016" repeatCount="indefinite" />
+        </feTurbulence>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.24  0 0 0 0 0.30  2.2 0 0 0 -1.05" />
+      </filter>
+      <filter id="folds-dark" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011 0.0016" numOctaves="2" seed="7">
+          <animate attributeName="baseFrequency" dur="18s" values="0.011 0.0016;0.0135 0.0022;0.011 0.0016" repeatCount="indefinite" />
+        </feTurbulence>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.03  0 0 0 0 0.05  -2.2 0 0 0 1.0" />
+      </filter>
+      <rect width="100%" height="100%" fill="#5a1a24" />
+      <rect width="100%" height="100%" filter="url(#folds-dark)" />
+      <rect width="100%" height="100%" filter="url(#folds-light)" />
+    </svg>
+    <div class="sheen" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-text reveal">
+        <h1>حضور هادئ،<br>طابع لا يُنسى</h1>
+        <p>قماش ثقيل يسقط كما يجب. قطع أوفر سايز بأسعار واضحة.</p>
+        <div class="actions">
+          <a class="btn btn-primary btn-squish" href="#collection">تسوّق المجموعة</a>
+          <a class="btn btn-ghost btn-squish" href="#spotlight">جرّب البطاقة</a>
+        </div>
+      </div>
+      <div class="hero-photo floaty reveal"><img src="../site/public/products/hoodie-embroidered-white-oversize-plain.webp" alt="هودي أوفر سايز أبيض"></div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>3 تيشيرتات بـ1000 ₺</span><span>4 قطع بـ1000 ₺</span><span>توصيل داخل تركيا</span><span>مطرّز، مش مطبوع</span>
+    <span>3 تيشيرتات بـ1000 ₺</span><span>4 قطع بـ1000 ₺</span><span>توصيل داخل تركيا</span><span>مطرّز، مش مطبوع</span>
+  </div></div>
+
+  <section class="section" id="collection">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>المجموعة</h2>
+        <p class="eyebrow-free">مرّر على القطعة لترى ظهرها</p>
+      </div>
+      <ul class="grid" data-grid></ul>
+    </div>
+  </section>
+
+  <section class="section spot-section" id="spotlight">
+    <div class="wrap spotlight">
+      <div class="spot-photo reveal" data-spot-photo></div>
+      <div class="tag-wrap">
+        <h2>هودي أوفر سايز</h2>
+        <p class="eyebrow-free">اختر اللون فيتغيّر لون البطاقة كلها، وقلّب المقاس بالأسهم</p>
+        <div class="tag" data-tag role="group" aria-label="بطاقة القطعة: اختر اللون والمقاس"></div>
+        <button class="btn btn-primary btn-squish" type="button" data-add>أضف إلى قائمة الطلب</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="wrap steps">
+      <div class="step reveal"><span>1</span><h3>اختر قطعتك</h3><p>اللون والمقاس من بطاقتها.</p></div>
+      <div class="step reveal"><span>2</span><h3>راجع قائمة طلبك</h3><p>العروض تُطبّق تلقائيًا.</p></div>
+      <div class="step reveal"><span>3</span><h3>ادفع بالبطاقة</h3><p>ونراسلك عند الشحن.</p></div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-foot" id="foot"><div class="wrap"><span>عز · حضور يشبهك</span><span>واتساب ‎+90 538 071 80 76</span></div></footer>
+
+  <div class="peek" data-peek role="status" aria-live="polite"></div>
+  <button class="motion-toggle" type="button" data-motion-toggle>❚❚ أوقف الحركة</button>
+
+  <script src="shared/data.js"></script>
+  <script src="shared/logo.js"></script>
+  <script src="shared/app.js"></script>
+  <script src="draft-2-drape.js"></script>
+</body>
+</html>

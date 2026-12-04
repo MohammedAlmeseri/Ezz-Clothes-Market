@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IZZ redesign 3/5: Rail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500&family=Noto+Sans+Arabic:wght@400;500&display=swap">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="draft-3-rail.css">
+</head>
+<body class="draft-rail">
+  <div class="draftbar" dir="ltr">
+    <span>IZZ redesign · draft 3 of 5 · Rail (علّاقة)</span>
+    <nav aria-label="Drafts"><a href="draft-1-stitch.html">1</a><a href="draft-2-drape.html">2</a><a href="draft-3-rail.html" aria-current="page">3</a><a href="draft-4-ink.html">4</a><a href="draft-5-night.html">5</a><a href="draft-6-combined.html">6</a><a href="draft-7-atelier.html">7</a><a href="draft-8-calm.html">8</a><a href="index.html">All drafts</a></nav>
+  </div>
+
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="#"><span>عز</span></a>
+      <nav aria-label="القائمة">
+        <a href="#collection">المتجر</a>
+        <a href="#steps">كيف تطلب</a>
+        <a href="#foot">تواصل معنا</a>
+      </nav>
+      <button class="cart-pill" type="button">قائمة الطلب <span class="cart-count" data-count>0</span></button>
+    </div>
+  </header>
+
+  <main>
+  <section class="hero hero-rail">
+    <div class="rail" aria-hidden="true">
+      <span class="rail-bar"></span>
+      <ul class="hangers">
+        <li style="--d:0s"><img src="../site/public/products/hoodie-embroidered-navy-oversize-plain.webp" alt=""></li>
+        <li style="--d:-0.6s"><img src="../site/public/products/catalog-35.webp" alt=""></li>
+        <li style="--d:-1.3s"><img src="../site/public/products/sweat-croc-white-depth.webp" alt=""></li>
+        <li style="--d:-0.3s"><img src="../site/public/products/hoodie-embroidered-burgundy-oversize-plain.webp" alt=""></li>
+        <li style="--d:-1.8s"><img src="../site/public/products/catalog-04.webp" alt=""></li>
+        <li style="--d:-0.9s"><img src="../site/public/products/pants-adjustable-gray.webp" alt=""></li>
+      </ul>
+    </div>
+    <div class="wrap hero-text center reveal">
+      <h1>حضور هادئ، طابع لا يُنسى</h1>
+      <p>كل قطعة على العلّاقة ببطاقتها وسعرها. اختر ما يشبهك.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-tug" href="#collection">تسوّق المجموعة</a>
+        <a class="btn btn-ghost btn-tug" href="#spotlight">جرّب البطاقة</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>3 تيشيرتات بـ1000 ₺</span><span>4 قطع بـ1000 ₺</span><span>توصيل داخل تركيا</span><span>مطرّز، مش مطبوع</span>
+    <span>3 تيشيرتات بـ1000 ₺</span><span>4 قطع بـ1000 ₺</span><span>توصيل داخل تركيا</span><span>مطرّز، مش مطبوع</span>
+  </div></div>
+
+  <section class="section" id="collection">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>المجموعة</h2>
+        <p class="eyebrow-free">مرّر على القطعة لترى ظهرها</p>
+      </div>
+      <ul class="grid" data-grid></ul>
+    </div>
+  </section>
+
+  <section class="section spot-section" id="spotlight">
+    <div class="wrap spotlight">
+      <div class="spot-photo reveal" data-spot-photo></div>
+      <div class="tag-wrap">
+        <h2>هودي أوفر سايز</h2>
+        <p class="eyebrow-free">اختر اللون فيتغيّر لون البطاقة كلها، وقلّب المقاس بالأسهم</p>
+        <div class="tag" data-tag role="group" aria-label="بطاقة القطعة: اختر اللون والمقاس"></div>
+        <button class="btn btn-primary btn-tug" type="button" data-add>أضف إلى قائمة الطلب</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps">
+    <div class="wrap steps">
+      <div class="step reveal"><span>1</span><h3>اختر قطعتك</h3><p>اللون والمقاس من بطاقتها.</p></div>
+      <div class="step reveal"><span>2</span><h3>راجع قائمة طلبك</h3><p>العروض تُطبّق تلقائيًا.</p></div>
+      <div class="step reveal"><span>3</span><h3>ادفع بالبطاقة</h3><p>ونراسلك عند الشحن.</p></div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-foot" id="foot"><div class="wrap"><span>عز · حضور يشبهك</span><span>واتساب ‎+90 538 071 80 76</span></div></footer>
+
+  <div class="peek" data-peek role="status" aria-live="polite"></div>
+  <button class="motion-toggle" type="button" data-motion-toggle>❚❚ أوقف الحركة</button>
+
+  <script src="shared/data.js"></script>
+  <script src="shared/logo.js"></script>
+  <script src="shared/app.js"></script>
+  <script src="draft-3-rail.js"></script>
+</body>
+</html>

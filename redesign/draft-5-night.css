@@ -1,0 +1,169 @@
+/* =============================================================
+   Draft 5 · ليل Night window
+   The shop window after closing: pieces sit in the dark and a warm
+   spotlight follows the pointer (or sweeps by itself when idle).
+   Buttons and cards light up where the pointer is.
+   ============================================================= */
+
+.draft-night {
+  --bg: var(--night);
+  --fg: var(--paper);
+  --fg-2: color-mix(in oklab, var(--paper) 70%, transparent);
+  --surface: var(--night-raised);
+  --paper-sunk: #2c2222;
+  --accent: var(--brass);
+  --on-accent: var(--night);
+}
+
+/* -----------------------------
+   Hero: dark window + lit copy masked to the spotlight (draft-5-night.js moves it)
+   ----------------------------- */
+.hero-night {
+  color: var(--fg);
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.2) saturate(0.5);
+}
+
+.window.lit img {
+  filter: brightness(1.3) sepia(0.15) saturate(1.1);
+}
+
+.window.lit {
+  mask-image: radial-gradient(
+    circle var(--r, 360px) at var(--mx, 70%) var(--my, 45%),
+    #000 25%,
+    transparent 100%
+  );
+}
+
+/* Warm pool of light inside the spot (masked with the lit copy) */
+.window.lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 300px at var(--mx, 70%) var(--my, 45%), rgb(255 214 160 / 0.3), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* Keeps the headline readable on the text side (the right in Arabic) */
+.hero-night::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to left, rgb(22 15 16 / 0.9), rgb(22 15 16 / 0.55) 45%, transparent 75%);
+  pointer-events: none;
+}
+
+[dir="ltr"] .hero-night::after {
+  background: linear-gradient(to right, rgb(22 15 16 / 0.9), rgb(22 15 16 / 0.55) 45%, transparent 75%);
+}
+
+@media (width < 900px) {
+  .window {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .window img:nth-child(3) {
+    display: none;
+  }
+
+  .hero-night {
+    min-height: 78vh;
+  }
+
+  .hero-night::after {
+    background: linear-gradient(to top, rgb(22 15 16 / 0.92), rgb(22 15 16 / 0.4) 70%);
+  }
+
+  .hero-night .hero-text {
+    align-self: end;
+  }
+}
+
+/* -----------------------------
+   Light buttons: a glow under the pointer, a flash on press
+   ----------------------------- */
+.btn-light::before {
+  content: "";
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  z-index: -1;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 236 200 / 0.55), transparent);
+  translate: -50% -50%;
+  opacity: 0;
+  transition: opacity 250ms var(--ease-out);
+  pointer-events: none;
+}
+
+.btn-light:hover::before {
+  opacity: 1;
+}
+
+.btn-primary.btn-light:hover {
+  box-shadow: 0 0 28px rgb(205 187 146 / 0.45);
+}
+
+.btn-light:active {
+  box-shadow: 0 0 0 4px rgb(205 187 146 / 0.35), 0 0 40px rgb(205 187 146 / 0.6);
+}
+
+/* -----------------------------
+   Cards wait in the dark and light up when you reach them
+   ----------------------------- */
+.draft-night .card-photo img {
+  filter: brightness(0.62) saturate(0.8);
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 900ms var(--ease-out),
+    filter 400ms var(--ease-out);
+}
+
+.draft-night .card:hover .card-photo img,
+.draft-night .card:focus-visible .card-photo img {
+  filter: none;
+}
+
+.draft-night .spot-photo {
+  box-shadow: 0 0 0 1px rgb(205 187 146 / 0.25), 0 30px 80px rgb(205 187 146 / 0.12);
+}
+
+/* -----------------------------
+   The spark that flies to the order list, and the pill lighting up
+   ----------------------------- */
+.spark {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff4dc;
+  box-shadow: 0 0 12px 4px rgb(255 228 170 / 0.8), 0 0 30px 10px rgb(205 187 146 / 0.4);
+}
+
+.cart-pill.glow {
+  animation: glow 900ms var(--ease-out);
+}
+
+@keyframes glow {
+  20% {
+    border-color: var(--brass-light);
+    box-shadow: 0 0 24px rgb(255 228 170 / 0.6);
+  }
+}

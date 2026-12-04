@@ -1,0 +1,137 @@
+/* =============================================================
+   Draft 1 · غرزة Stitch
+   Paper ground, brass embroidery threads that sew themselves across
+   the hero, and a running stitch that sews around buttons and cards.
+   ============================================================= */
+
+/* -----------------------------
+   Background: threads being sewn (draft-1-stitch.js draws them in)
+   ----------------------------- */
+.stitches {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stitches path {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 12 9;
+  opacity: 0.75;
+  animation: stitch-run 2.4s linear infinite;
+}
+
+.stitches path.thin {
+  stroke: var(--wine);
+  stroke-width: 1.6;
+  stroke-dasharray: 6 7;
+  opacity: 0.35;
+  animation-duration: 3.6s;
+}
+
+/* The visible stitches crawl along the thread, like it is still being pulled. */
+@keyframes stitch-run {
+  to {
+    stroke-dashoffset: -42;
+  }
+}
+
+/* The needle that leads the newest thread */
+.needle {
+  fill: var(--burgundy);
+}
+
+/* -----------------------------
+   Running stitch around buttons and cards on hover
+   ----------------------------- */
+.btn-sew::after,
+.draft-stitch .card::after,
+.draft-stitch .step::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed color-mix(in oklab, currentcolor 70%, transparent);
+  border-radius: calc(var(--r-control) - 3px);
+  pointer-events: none;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 520ms var(--ease-out);
+}
+
+.draft-stitch .card::after {
+  inset: 8px;
+  border-color: var(--brass);
+  border-radius: calc(var(--r-card) - 5px);
+  z-index: 2;
+}
+
+.draft-stitch .step {
+  position: relative;
+}
+
+.draft-stitch .step::after {
+  inset: 8px;
+  border-color: var(--brass);
+  border-radius: calc(var(--r-card) - 5px);
+  clip-path: inset(0);
+}
+
+.btn-sew:hover::after,
+.btn-sew:focus-visible::after,
+.draft-stitch .card:hover::after,
+.draft-stitch .card:focus-visible::after {
+  clip-path: inset(0);
+}
+
+/* Press: the button is pulled down by the thread, then springs back */
+.btn-sew:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+/* The hero photo sits in a stitched frame */
+.draft-stitch .hero-photo {
+  position: relative;
+  outline: 1.5px dashed var(--brass);
+  outline-offset: 10px;
+  overflow: visible;
+}
+
+.draft-stitch .hero-photo img {
+  border-radius: var(--r-tag);
+}
+
+@media (width < 900px) {
+  .draft-stitch .hero-photo {
+    outline-offset: 6px;
+  }
+}
+
+/* -----------------------------
+   The thread that flies to the order list
+   ----------------------------- */
+.spool {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(0deg, var(--brass) 0 2px, var(--brass-light) 2px 4px);
+  box-shadow: 0 0 0 2px var(--paper);
+  animation: spool-spin 700ms linear;
+}
+
+@keyframes spool-spin {
+  to {
+    rotate: 2turn;
+  }
+}
+
+/* -----------------------------
+   Motion off
+   ----------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .needle {
+    display: none;
+  }
+}

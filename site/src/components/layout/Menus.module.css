@@ -1,0 +1,145 @@
+/* -----------------------------
+   Dropdown menu (language)
+   ----------------------------- */
+.menu {
+  z-index: 60;
+  min-width: 160px;
+  padding: var(--space-xs);
+  background: var(--surface1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-component);
+  box-shadow: var(--shadow-2);
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-control);
+  font-family: var(--font-ui);
+  font-size: var(--body-sm);
+  color: var(--text1);
+  text-decoration: none;
+  outline: none;
+}
+
+.item[data-highlighted] {
+  background: var(--surface2);
+}
+
+.item[aria-current="true"] {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* -----------------------------
+   Menu sheet (small screens)
+   ----------------------------- */
+.menuButton {
+  margin-inline-start: calc(-1 * var(--space-sm));
+}
+
+@media (width >= 900px) {
+  .menuButton {
+    display: none;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--overlay);
+}
+
+.sheet {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 71;
+  width: min(320px, 86vw);
+  padding: var(--space-md);
+  background: var(--surface1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: var(--space-lg);
+}
+
+.sheetTitle {
+  font-size: var(--subheading);
+}
+
+.sheetNav {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.sheetLink {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: var(--space-md);
+  border-radius: var(--radius-control);
+  font-size: var(--body);
+  color: var(--text1);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .sheetLink:hover {
+    background: var(--surface2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu[data-state="open"] {
+    animation: menu-in 250ms ease-out;
+  }
+
+  .overlay[data-state="open"] {
+    animation: fade-in 250ms ease-out;
+  }
+
+  .sheet[data-state="open"] {
+    animation: sheet-in 350ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    translate: -24px 0;
+  }
+}
+
+[dir="rtl"] .sheet[data-state="open"] {
+  animation-name: sheet-in-rtl;
+}
+
+@keyframes sheet-in-rtl {
+  from {
+    opacity: 0;
+    translate: 24px 0;
+  }
+}

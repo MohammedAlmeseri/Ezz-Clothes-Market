@@ -1,0 +1,342 @@
+/* -----------------------------
+   Launcher button (bottom corner, end side)
+   ----------------------------- */
+.launcher {
+  position: fixed;
+  inset-block-end: calc(var(--space-md) + var(--float-offset, 0px));
+  inset-inline-end: var(--space-md);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding-inline: var(--space-md) var(--space-lg);
+  border: 1px solid var(--border-visible);
+  border-radius: var(--radius-pill);
+  background: var(--surface1);
+  color: var(--text1);
+  box-shadow: var(--shadow-2);
+  font-family: var(--font-ui);
+  font-size: var(--body-sm);
+  cursor: pointer;
+  transition: scale 150ms ease-out;
+}
+
+.launcher:active {
+  scale: 0.96;
+}
+
+.launcherText {
+  display: none;
+}
+
+@media (width >= 720px) {
+  .launcherText {
+    display: inline;
+  }
+}
+
+/* -----------------------------
+   Panel
+   ----------------------------- */
+.panel {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  z-index: 80;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(420px, 100%);
+  height: min(640px, 100dvh);
+  background: var(--surface1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-container) var(--radius-container) 0 0;
+  box-shadow: var(--shadow-2);
+  font-family: var(--font-ui);
+}
+
+@media (width >= 720px) {
+  .panel {
+    inset-block-end: var(--space-md);
+    inset-inline-end: var(--space-md);
+    border-radius: var(--radius-container);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel[data-state="open"] {
+    animation: panel-in 350ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+    translate: 0 12px;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+  border-block-end: 1px solid var(--border);
+}
+
+.title {
+  font-size: var(--subheading);
+}
+
+.log {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.bot,
+.user {
+  display: grid;
+  gap: var(--space-sm);
+  animation: message-in 280ms var(--ease) both; /* every message arrives */
+  max-width: 92%;
+  font-size: var(--body-sm);
+  line-height: 1.65;
+}
+
+.bot > p,
+.user > p {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-component);
+}
+
+.bot {
+  justify-self: start;
+}
+
+.bot > p {
+  background: var(--surface2);
+}
+
+p.bot {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-component);
+  background: var(--surface2);
+}
+
+.user {
+  justify-self: end;
+  transform-origin: 100% 100%; /* grows from the composer's corner */
+}
+
+.user > p {
+  background: var(--accent-strong);
+  color: var(--on-accent-strong);
+}
+
+/* -----------------------------
+   Life: messages arrive, the assistant thinks, then writes
+   ----------------------------- */
+.user:dir(rtl) {
+  transform-origin: 0 100%;
+}
+
+@keyframes message-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.96;
+  }
+}
+
+/* Thinking: three brass diamonds (the logo's ornament) pulse in turn */
+.thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text2);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 5px;
+  padding-block: 6px;
+}
+
+.dots i {
+  width: 7px;
+  height: 7px;
+  background: var(--rule);
+  rotate: 45deg;
+  animation: pulse 1100ms var(--ease) infinite;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes pulse {
+  0%,
+  70%,
+  100% {
+    opacity: 0.35;
+    scale: 0.8;
+  }
+
+  35% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+.status {
+  font-size: var(--caption);
+  animation: message-in 240ms var(--ease) both;
+}
+
+/* Writing: a caret follows the words as they stream in */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-inline-start: 2px;
+  vertical-align: -0.15em;
+  background: currentcolor;
+  animation: blink 900ms steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Sending: the paper plane flies off and a new one settles in */
+.fly {
+  animation: fly 420ms var(--ease);
+}
+
+@keyframes fly {
+  45% {
+    opacity: 0;
+    translate: 14px -14px;
+  }
+
+  46% {
+    opacity: 0;
+    translate: -10px 10px;
+  }
+}
+
+.fly:dir(rtl) {
+  animation-name: fly-rtl;
+}
+
+@keyframes fly-rtl {
+  45% {
+    opacity: 0;
+    translate: -14px -14px;
+  }
+
+  46% {
+    opacity: 0;
+    translate: 10px 10px;
+  }
+}
+
+.composer {
+  display: flex;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  border-block-start: 1px solid var(--border);
+}
+
+[dir="rtl"] .flip {
+  scale: -1 1;
+}
+
+/* -----------------------------
+   Product carousel inside a reply
+   ----------------------------- */
+.carousel {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0 0 var(--space-xs);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+.card {
+  flex: 0 0 160px;
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  padding: var(--space-sm);
+  background: var(--surface1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-component);
+  scroll-snap-align: start;
+  animation: card-rise 360ms var(--ease) both; /* staggered by an inline delay */
+}
+
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+.cardPhoto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  background: var(--surface2);
+}
+
+.cardPhoto img {
+  object-fit: cover;
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.cardSwatches {
+  display: flex;
+  gap: 4px;
+}
+
+.cardSwatches span {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-visible);
+}
+
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+}

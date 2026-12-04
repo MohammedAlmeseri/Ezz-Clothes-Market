@@ -1,0 +1,130 @@
+/* =============================================================
+   Draft 2 · قماش Drape
+   A burgundy hero of slowly moving fabric folds, a satin sheen that
+   follows the pointer, and soft "squish" presses on every control.
+   ============================================================= */
+
+/* -----------------------------
+   Hero: fabric folds + pointer sheen
+   ----------------------------- */
+.hero-drape {
+  --fg: var(--paper);
+  --fg-2: color-mix(in oklab, var(--paper) 78%, transparent);
+  --accent: var(--paper);
+  --on-accent: var(--burgundy);
+  color: var(--fg);
+  background: var(--burgundy);
+}
+
+.fabric {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    38rem 26rem at var(--mx, 70%) var(--my, 30%),
+    rgb(243 238 230 / 0.16),
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.hero-drape .hero-photo {
+  background: transparent;
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.35);
+}
+
+/* The hero piece breathes as if hanging in a light draft */
+.floaty img {
+  animation: hang 7s ease-in-out infinite alternate;
+  transform-origin: 50% 0;
+}
+
+@keyframes hang {
+  to {
+    transform: translateY(-8px) rotate(0.8deg);
+  }
+}
+
+/* -----------------------------
+   Squish press: flattens on press, springs back with overshoot
+   ----------------------------- */
+.btn-squish {
+  transition:
+    transform 480ms var(--ease-spring),
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.btn-squish:active {
+  transform: scale(1.06, 0.86);
+  transition-duration: 90ms;
+}
+
+.draft-drape .swatches button:active,
+.draft-drape .stepper button:active {
+  transform: scale(1.12, 0.8);
+}
+
+/* -----------------------------
+   Cards lift like cloth picked off a table
+   ----------------------------- */
+.draft-drape .card {
+  transition:
+    transform 420ms var(--ease-spring),
+    box-shadow 420ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .draft-drape .card:hover {
+    transform: translateY(-8px) rotate(-0.6deg);
+    box-shadow: 0 24px 44px rgb(90 26 36 / 0.18);
+  }
+}
+
+.draft-drape .card:active {
+  transform: translateY(-2px) scale(0.98, 0.96);
+  transition-duration: 120ms;
+}
+
+/* -----------------------------
+   The fabric swatch that flies to the order list
+   ----------------------------- */
+.fly-swatch {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px 6px 14px 6px;
+  background: var(--swatch, var(--burgundy));
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.25), inset 0 0 0 2px rgb(255 255 255 / 0.25);
+  animation: tumble 700ms var(--ease-out);
+}
+
+@keyframes tumble {
+  50% {
+    rotate: 25deg;
+    scale: 1.15 0.85;
+  }
+
+  100% {
+    rotate: -8deg;
+    scale: 0.6;
+  }
+}
+
+.cart-pill.squish {
+  animation: pill-squish 520ms var(--ease-spring);
+}
+
+@keyframes pill-squish {
+  30% {
+    scale: 1.12 0.85;
+  }
+}

@@ -1,0 +1,216 @@
+/* -----------------------------
+   Home hero: stitch field + ink mark behind, text and deck in front
+   ----------------------------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+/* The عز mark writes itself once as an outline (HomeHero sets --len), then stays */
+.mark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: -6%;
+  z-index: -1;
+  width: min(920px, 92vw);
+  translate: 0 -50%;
+  color: var(--accent-strong);
+  opacity: 0.14;
+}
+
+.mark path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len, 100000);
+  animation: write 5s var(--ease) 600ms both;
+}
+
+@keyframes write {
+  from {
+    stroke-dashoffset: var(--len, 100000);
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-xl);
+  padding-block: var(--space-xl) var(--space-2xl);
+}
+
+@media (width >= 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    min-height: min(700px, calc(100dvh - 64px));
+  }
+}
+
+.text {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+}
+
+/* Words come in like ink settling on paper */
+.title {
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
+  line-height: 1.25;
+}
+
+.title span {
+  display: inline-block;
+  animation: ink-in 1000ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    translate: 0 12px;
+  }
+}
+
+.lede {
+  max-width: 36ch;
+  font-size: var(--subheading);
+  line-height: var(--subheading-lh);
+  color: var(--text2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* -----------------------------
+   Deck: four pieces fanned away from the text (mirrors with the language)
+   ----------------------------- */
+.deck {
+  --flip: 1;
+  --spread: 17%;
+  --turn: 6deg;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  max-height: 600px;
+  perspective: 1100px;
+}
+
+.deck:dir(rtl) {
+  --flip: -1;
+}
+
+.tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card {
+  --i: 0;
+
+  position: absolute;
+  inset-block: 2% 10%;
+  inset-inline: 6% 30%;
+  border-radius: var(--radius-container);
+  overflow: hidden;
+  background: var(--photo-bg);
+  box-shadow:
+    0 2px 6px rgb(35 26 26 / 8%),
+    0 18px 32px rgb(35 26 26 / 16%);
+  transform: translateX(calc(var(--i) * var(--spread) * var(--flip))) translateY(calc(var(--i) * 3%))
+    translateZ(calc(var(--i) * -60px)) rotate(calc(var(--i) * var(--turn) * var(--flip)));
+  transition: transform 800ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+/* Pieces further back sit a little deeper in shadow */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(22 15 16 / calc(var(--i) * 7%));
+  pointer-events: none;
+  transition: background-color 500ms var(--ease);
+}
+
+.cardImg {
+  object-fit: cover;
+  transition: scale 600ms var(--ease);
+}
+
+/* Pieces behind show the garment, not the studio backdrop around it */
+.card:not([data-front]) .cardImg {
+  scale: 1.35;
+}
+
+/* Each piece carries a small stitched tag with its name and price */
+.cardTag {
+  position: absolute;
+  inset-block-end: var(--space-md);
+  inset-inline-end: var(--space-md);
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  font-family: var(--font-ui);
+  font-size: var(--caption);
+  box-shadow: 0 8px 18px rgb(35 26 26 / 25%);
+  transition: opacity 300ms var(--ease);
+}
+
+/* Only the front piece shows its tag; the others would peek out underneath */
+.card:not([data-front]) .cardTag {
+  opacity: 0;
+}
+
+.cardTag::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed color-mix(in oklab, var(--brass-400) 80%, transparent);
+  border-radius: 7px;
+}
+
+.cardTag b {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.cardTag bdi {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width < 960px) {
+  .deck {
+    --spread: 11%;
+    --turn: 4deg;
+
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .card {
+    inset-inline: 4% 24%;
+  }
+}

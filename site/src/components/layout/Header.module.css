@@ -1,0 +1,105 @@
+/* -----------------------------
+   Header: one quiet row, sticky, paper background
+   ----------------------------- */
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background: var(--background);
+  border-block-end: 1px solid var(--border);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text1);
+  text-decoration: none;
+}
+
+.mark {
+  width: 36px;
+  height: 36px;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.nav {
+  display: none;
+  gap: var(--space-xs);
+  margin-inline-start: var(--space-lg);
+}
+
+.navLink {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  font-family: var(--font-ui);
+  font-size: var(--body-sm);
+  color: var(--text2);
+  text-decoration: none;
+  transition:
+    color var(--duration-fast) ease-out,
+    background-color var(--duration-fast) ease-out;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin-inline-start: auto;
+}
+
+.cart {
+  position: relative;
+}
+
+.count {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-strong);
+  color: var(--on-accent-strong);
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.hideSmall {
+  display: none;
+}
+
+@media (hover: hover) {
+  .navLink:hover {
+    color: var(--text1);
+    background: var(--surface2);
+  }
+}
+
+@media (width >= 900px) {
+  .nav {
+    display: flex;
+  }
+
+  .hideSmall {
+    display: inline-grid;
+  }
+}

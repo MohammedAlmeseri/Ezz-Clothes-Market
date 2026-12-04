@@ -1,0 +1,67 @@
+/* -----------------------------
+   Home sections (the hero, ticker, shop and night window have their own
+   modules in components/home)
+   ----------------------------- */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-block-end: var(--space-lg);
+}
+
+.head > div {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+/* -----------------------------
+   How to order: four stitched steps
+   ----------------------------- */
+.steps {
+  display: grid;
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 720px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1100px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.step {
+  position: relative;
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  padding: var(--space-lg);
+  border-radius: var(--radius-component);
+  background: var(--surface1);
+}
+
+.step::after {
+  content: "";
+  position: absolute;
+  inset: var(--space-sm);
+  border: 1.5px dashed var(--rule);
+  border-radius: calc(var(--radius-component) - 6px);
+  pointer-events: none;
+}
+
+.stepNum {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--accent);
+}

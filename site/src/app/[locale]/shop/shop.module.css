@@ -1,0 +1,96 @@
+/* -----------------------------
+   Filter bar: stays under the sticky header (64px) while you scroll
+   ----------------------------- */
+.filters {
+  position: sticky;
+  inset-block-start: 64px;
+  z-index: 20;
+  display: grid;
+  gap: var(--space-sm);
+  margin-block-end: var(--space-xl);
+  padding-block: var(--space-sm);
+  background: color-mix(in oklab, var(--background) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--border);
+}
+
+/* Search full width on phones; the four dropdowns share one row below it */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.search {
+  grid-column: 1 / -1;
+}
+
+@media (width >= 960px) {
+  .controls {
+    grid-template-columns: minmax(0, 2.2fr) repeat(4, minmax(0, 1fr));
+  }
+
+  .search {
+    grid-column: auto;
+  }
+}
+
+/* -----------------------------
+   Category chips (radio buttons)
+   ----------------------------- */
+.chips {
+  display: flex;
+  gap: var(--space-sm);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chip {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: var(--space-md);
+  border: 1px solid var(--border-visible);
+  border-radius: var(--radius-pill);
+  background: var(--surface1);
+  font-family: var(--font-ui);
+  font-size: var(--body-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out;
+}
+
+/* The radio itself is invisible but still focusable and announced */
+.chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip:has(input:checked) {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--on-accent-strong);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.clear {
+  justify-self: start;
+  min-height: 32px;
+  padding-block: 4px;
+  font-size: var(--caption);
+}

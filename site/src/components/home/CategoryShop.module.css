@@ -1,0 +1,244 @@
+/* -----------------------------
+   Category chips
+   ----------------------------- */
+.chips {
+  display: flex;
+  gap: var(--space-sm);
+  margin-block-end: var(--space-xl);
+  padding-block-end: var(--space-xs);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--tap);
+  padding-inline: var(--space-md);
+  border: 1px solid var(--border-visible);
+  border-radius: var(--radius-pill);
+  background: var(--surface1);
+  font-family: var(--font-ui);
+  font-size: var(--body-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    color var(--duration-fast) ease-out,
+    border-color var(--duration-fast) ease-out,
+    scale 150ms ease-out;
+}
+
+.chip:active {
+  scale: 0.96;
+}
+
+.chip small {
+  font-size: var(--caption);
+  color: var(--text2);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  color: var(--on-accent-strong);
+}
+
+.chip[aria-pressed="true"] small {
+  color: inherit;
+  opacity: 0.75;
+}
+
+/* -----------------------------
+   One block per category, headed by a brass rule
+   ----------------------------- */
+.group + .group {
+  margin-block-start: var(--space-3xl);
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-block-end: var(--space-lg);
+}
+
+.groupHead::after {
+  content: "";
+  order: 2;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to left, var(--rule), transparent);
+}
+
+.groupHead:dir(ltr)::after {
+  background: linear-gradient(to right, var(--rule), transparent);
+}
+
+/* One sideways row per category: 4 visible on desktop, 3 on tablets,
+   and a peek of the next card on phones so the swipe is obvious. */
+.row {
+  --visible: 1.6;
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--visible) - 1) * var(--space-md)) / var(--visible));
+  gap: var(--space-md);
+  margin: 0;
+  padding: 0 0 var(--space-sm);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.row > li {
+  scroll-snap-align: start;
+}
+
+@media (width >= 720px) {
+  .row {
+    --visible: 3;
+  }
+}
+
+@media (width >= 1100px) {
+  .row {
+    --visible: 4;
+
+    gap: var(--space-lg);
+    grid-auto-columns: calc((100% - 3 * var(--space-lg)) / 4);
+  }
+}
+
+.arrows {
+  order: 3; /* after the brass rule, at the row's far end */
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.arrows svg:dir(rtl),
+.seeAll svg:dir(rtl) {
+  scale: -1 1;
+}
+
+/* The last tile of a row: a quiet stitched card that opens the shop on this category */
+.seeAll {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-sm);
+  height: 100%;
+  min-height: 240px;
+  padding: var(--space-lg);
+  border: 1.5px dashed var(--rule);
+  border-radius: var(--radius-component);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) ease-out,
+    scale 150ms ease-out;
+}
+
+@media (hover: hover) {
+  .seeAll:hover {
+    background: var(--surface1);
+  }
+}
+
+.seeAll:active {
+  scale: 0.98;
+}
+
+.group[data-shown] .row > li {
+  animation: card-in 420ms var(--ease) both;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+/* -----------------------------
+   Card: link (photo, name, price) + colour dots below it
+   ----------------------------- */
+.card {
+  height: 100%;
+}
+
+.box {
+  position: relative;
+  align-content: start;
+}
+
+.open {
+  display: grid;
+  color: inherit;
+  text-decoration: none;
+}
+
+.body {
+  padding-block-end: var(--space-sm);
+}
+
+.back {
+  opacity: 0;
+  transition: opacity 450ms var(--ease);
+}
+
+@media (hover: hover) {
+  .open:hover .back {
+    opacity: 1;
+  }
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: 0 var(--space-md) var(--space-md);
+}
+
+/* 24px dot inside a 32px hit area */
+.dot {
+  width: 24px;
+  height: 24px;
+  margin: 4px;
+  padding: 0;
+  border: 2px solid var(--surface1);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 0 1px var(--border-visible);
+  cursor: pointer;
+  transition: scale 150ms ease-out;
+}
+
+.dot:active {
+  scale: 0.88;
+}
+
+.more {
+  align-self: center;
+  margin-inline-start: var(--space-xs);
+  font-family: var(--font-ui);
+  font-size: var(--caption);
+  color: var(--text2);
+  text-decoration: none;
+}
+
+.dot[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--text1);
+}

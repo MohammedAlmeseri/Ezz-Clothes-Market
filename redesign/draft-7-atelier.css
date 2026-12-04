@@ -1,0 +1,233 @@
+/* =============================================================
+   Draft 7 · مشغل Atelier
+   Draft 6 plus: a page-wide cross-stitch field that reacts to the
+   cursor, a deck of pieces in the hero that tilts toward the cursor,
+   a custom brass cursor, and the night window as the closing band.
+   ============================================================= */
+
+/* -----------------------------
+   Background: the stitch field (drawn by draft-7-atelier.js)
+   ----------------------------- */
+.stitch-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The header lets the stitches show through a little */
+.draft-ink .site-head {
+  background: color-mix(in oklab, var(--bg) 86%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.hero-atelier .ink-mark {
+  opacity: 0.08;
+}
+
+/* -----------------------------
+   Hero deck: four pieces fanned, front one dealt to the back on a timer
+   ----------------------------- */
+.deck {
+  position: relative;
+  aspect-ratio: 1 / 1.05;
+  max-height: 600px;
+  perspective: 1100px;
+}
+
+.deck-tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.deck-card {
+  --i: 0;
+  position: absolute;
+  inset: 2% 6% 10% 30%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-tag);
+  overflow: hidden;
+  background: var(--paper-sunk);
+  box-shadow:
+    0 2px 6px rgb(35 26 26 / 0.08),
+    0 24px 50px rgb(35 26 26 / 0.18);
+  cursor: pointer;
+  transform: translateX(calc(var(--i) * var(--spread, -17%))) translateY(calc(var(--i) * 3%))
+    translateZ(calc(var(--i) * -60px)) rotate(calc(var(--i) * var(--turn, -6deg)));
+  filter: brightness(calc(1 - var(--i) * 0.07));
+  transition:
+    transform 800ms var(--ease-spring),
+    filter 500ms var(--ease-out);
+}
+
+.deck-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A small hang tag on each piece: name and price */
+.deck-tag {
+  position: absolute;
+  inset-block-end: 14px;
+  inset-inline-start: 14px;
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--burgundy);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  text-align: start;
+  box-shadow: 0 8px 18px rgb(35 26 26 / 0.25);
+}
+
+.deck-tag::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed color-mix(in oklab, var(--brass) 80%, transparent);
+  border-radius: 7px;
+}
+
+.deck-tag b {
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.deck-tag bdi {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width < 900px) {
+  .deck {
+    --spread: -11%;
+    --turn: -4deg;
+    width: min(100%, 420px);
+    margin-inline: auto;
+  }
+
+  .deck-card {
+    inset: 2% 4% 10% 24%;
+  }
+}
+
+/* -----------------------------
+   Custom cursor: exact diamond + a brass ring that follows with a lag
+   ----------------------------- */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button {
+  cursor: none;
+}
+
+.cursor {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  inset: 0 auto auto 0;
+  translate: -50% -50%;
+}
+
+/* Diamond by clip-path: a rotate here would also rotate the JS translate */
+.cursor-dot {
+  width: 11px;
+  height: 11px;
+  background: var(--burgundy);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--cc, var(--brass));
+  border-radius: 50%;
+  transition:
+    width 260ms var(--ease-out),
+    height 260ms var(--ease-out),
+    background-color 260ms var(--ease-out),
+    border-color 260ms var(--ease-out);
+}
+
+.cursor-label {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--paper);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.cursor.is-link .cursor-ring {
+  width: 58px;
+  height: 58px;
+  background: color-mix(in oklab, var(--cc, var(--brass)) 18%, transparent);
+}
+
+.cursor.is-label .cursor-ring {
+  width: 78px;
+  height: 78px;
+  border-color: var(--burgundy);
+  background: var(--burgundy);
+}
+
+.cursor.is-label .cursor-label {
+  opacity: 1;
+}
+
+.cursor.is-label .cursor-dot {
+  opacity: 0;
+}
+
+.cursor.is-down .cursor-ring {
+  width: 28px;
+  height: 28px;
+}
+
+.cursor.is-dark .cursor-dot {
+  background: var(--brass-light);
+}
+
+.cursor.is-hidden {
+  opacity: 0;
+}
+
+/* -----------------------------
+   Night window as the closing band: five pieces, two actions
+   ----------------------------- */
+.night-band .window {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Softer light here: the white pieces blew out at full strength */
+.night-band .window.lit img {
+  filter: brightness(1.02) sepia(0.12);
+}
+
+@media (width < 900px) {
+  .night-band .window {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .night-band .window img:nth-child(3) {
+    display: block;
+  }
+
+  .night-band .window img:nth-child(n + 4) {
+    display: none;
+  }
+}

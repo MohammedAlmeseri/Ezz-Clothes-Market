@@ -1,0 +1,120 @@
+/* -----------------------------
+   Product card (C2 board: 4:5 photo, 16px body padding)
+   ----------------------------- */
+.card {
+  min-width: 0;
+}
+
+.link {
+  position: relative;
+  display: grid;
+  height: 100%;
+  background: var(--surface1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-component);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--duration-fast) ease-out;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--photo-bg);
+}
+
+.img {
+  object-fit: cover;
+  transition: scale var(--duration-normal) var(--ease);
+}
+
+.flag {
+  position: absolute;
+  inset-block-start: var(--space-sm);
+  inset-inline-start: var(--space-sm);
+  background: var(--surface1);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  padding: var(--space-md);
+}
+
+.name {
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-ui);
+  font-size: var(--caption);
+  color: var(--text2);
+}
+
+.swatches {
+  display: inline-flex;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-visible);
+}
+
+.swatch + .swatch {
+  margin-inline-start: -4px;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.offer {
+  font-family: var(--font-ui);
+  font-size: var(--caption);
+  color: var(--accent);
+}
+
+/* A running stitch sews itself around the card on hover, from the reading start */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: var(--space-sm);
+  z-index: 2;
+  border: 1.5px dashed var(--rule);
+  border-radius: calc(var(--radius-component) - 6px);
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 520ms var(--ease);
+}
+
+.link:dir(rtl)::after {
+  clip-path: inset(0 0 0 100%);
+}
+
+.link:focus-within::after {
+  clip-path: inset(0);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    border-color: var(--border-visible);
+  }
+
+  .link:hover .img {
+    scale: 1.02;
+  }
+
+  .link:hover::after {
+    clip-path: inset(0);
+  }
+}

@@ -1,0 +1,174 @@
+/* =============================================================
+   Draft 4 · حبر Ink
+   The عز mark writes itself in a large, faint stroke behind the hero,
+   fills with ink, fades and writes again. Buttons fill with ink from
+   the point the pointer enters, and lean toward it (magnetic).
+   ============================================================= */
+
+/* -----------------------------
+   Hero: the calligraphy writing itself (draft-4-ink.js builds the SVG)
+   ----------------------------- */
+.ink-mark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: -6%;
+  width: min(920px, 92vw);
+  translate: 0 -50%;
+  color: var(--burgundy);
+  opacity: 0.13;
+}
+
+.ink-mark path {
+  fill: currentcolor;
+  stroke: currentcolor;
+  stroke-width: 10;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  fill-opacity: 0;
+  animation: ink-write 13s var(--ease-out) infinite;
+}
+
+@keyframes ink-write {
+  0% {
+    stroke-dashoffset: var(--len);
+    fill-opacity: 0;
+    opacity: 1;
+  }
+
+  40% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+
+  55% {
+    fill-opacity: 1;
+  }
+
+  88% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+    opacity: 0;
+  }
+}
+
+/* Headline words bleed in like ink on paper */
+.ink-title span {
+  display: inline-block;
+  animation: ink-in 1100ms var(--ease-out) both;
+}
+
+.ink-title span:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.ink-title span:nth-child(4) {
+  animation-delay: 260ms;
+}
+
+.ink-title span:nth-child(5) {
+  animation-delay: 360ms;
+}
+
+.ink-title span:nth-child(6) {
+  animation-delay: 460ms;
+}
+
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14px);
+  }
+}
+
+/* Section titles soak in as they scroll into view (where supported) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .draft-ink .section-head h2 {
+      animation: ink-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+  }
+}
+
+/* -----------------------------
+   Ink-fill buttons: the fill spreads from where the pointer entered
+   ----------------------------- */
+.btn-ink {
+  --ink-fill: var(--ink);
+  transition:
+    transform 160ms var(--ease-out),
+    translate 300ms var(--ease-out),
+    color 260ms var(--ease-out),
+    border-color 260ms var(--ease-out);
+}
+
+.btn-ghost.btn-ink {
+  --ink-fill: var(--burgundy);
+}
+
+.btn-ink::before {
+  content: "";
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  z-index: -1;
+  width: var(--d, 300px);
+  height: var(--d, 300px);
+  border-radius: 50%;
+  background: var(--ink-fill);
+  translate: -50% -50%;
+  transform: scale(0);
+  transition: transform 520ms var(--ease-out);
+}
+
+.btn-ink:hover::before,
+.btn-ink:focus-visible::before {
+  transform: scale(1);
+}
+
+.btn-ghost.btn-ink:hover,
+.btn-ghost.btn-ink:focus-visible {
+  border-color: var(--burgundy);
+  color: var(--paper);
+}
+
+/* Cards: the photo is pressed like a stamp */
+.draft-ink .card:active .card-photo img {
+  transform: scale(0.97);
+  transition-duration: 120ms;
+}
+
+/* -----------------------------
+   The ink drop that flies to the order list, and the splash when it lands
+   ----------------------------- */
+.fly-drop {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 0 50% 50%;
+  background: var(--burgundy);
+  rotate: 45deg;
+}
+
+.cart-pill.splash {
+  animation: splash 600ms var(--ease-out);
+}
+
+@keyframes splash {
+  from {
+    box-shadow: 0 0 0 0 rgb(90 26 36 / 0.45);
+  }
+
+  to {
+    box-shadow: 0 0 0 16px rgb(90 26 36 / 0);
+  }
+}

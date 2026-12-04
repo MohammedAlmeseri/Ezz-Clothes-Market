@@ -1,0 +1,53 @@
+/* -----------------------------
+   Two-step login card
+   ----------------------------- */
+.wrap {
+  display: grid;
+  place-items: center;
+  min-height: min(640px, calc(100dvh - 64px));
+  padding-block: var(--space-2xl);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: stretch;
+  width: min(100%, 420px);
+  padding: var(--space-xl);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-container);
+  background: var(--surface1);
+  box-shadow: var(--shadow-2);
+}
+
+.icon {
+  color: var(--accent);
+}
+
+.title {
+  font-size: var(--heading);
+}
+
+.qr {
+  justify-self: center;
+  padding: var(--space-sm);
+  border-radius: var(--radius-component);
+  background: #fff; /* QR codes need a white quiet zone to scan in dark mode too */
+}
+
+.secret {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  background: var(--surface2);
+  font-size: var(--caption);
+  word-break: break-all;
+  user-select: all;
+}
+
+/* Six digits, spaced so each one is easy to check */
+.code {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.4em;
+  text-align: center;
+}

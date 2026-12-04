@@ -1,0 +1,71 @@
+/* Shared by the How to order, Contact and Legal pages. */
+.page {
+  max-width: 760px;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-strong);
+  color: var(--on-accent-strong);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.375rem;
+}
+
+.stepTitle {
+  font-size: var(--subheading);
+  line-height: var(--subheading-lh);
+}
+
+.help {
+  margin-block-start: var(--space-2xl);
+}
+
+.contact {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+}
+
+.legal {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.legal h2 {
+  font-size: var(--subheading);
+  line-height: var(--subheading-lh);
+}
+
+.legal p,
+.legal li {
+  max-width: 68ch;
+}
+
+.draft {
+  padding: var(--space-md);
+  border-radius: var(--radius-control);
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-family: var(--font-ui);
+  font-size: var(--body-sm);
+}

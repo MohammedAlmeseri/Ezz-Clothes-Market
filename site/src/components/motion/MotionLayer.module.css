@@ -1,0 +1,94 @@
+/* -----------------------------
+   Cursor and flight layer (above everything, never catches clicks)
+   ----------------------------- */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.dot,
+.ring {
+  position: fixed;
+  inset: 0 auto auto 0;
+  translate: -50% -50%;
+}
+
+/* Diamond by clip-path: a rotate here would also turn the JS translate */
+.dot {
+  width: 11px;
+  height: 11px;
+  background: var(--accent-strong);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.ring {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--rule);
+  border-radius: var(--radius-pill);
+  transition:
+    width 260ms var(--ease),
+    height 260ms var(--ease),
+    background-color 260ms var(--ease),
+    opacity 200ms var(--ease);
+}
+
+.layer[data-cursor="off"] > .dot,
+.layer[data-cursor="off"] > .ring {
+  display: none;
+}
+
+/* Over controls the ring opens up; over text fields the system cursor takes over */
+.layer[data-over="link"] > .ring {
+  width: 58px;
+  height: 58px;
+  background: color-mix(in oklab, var(--rule) 18%, transparent);
+}
+
+.layer[data-over="text"] > .dot,
+.layer[data-over="text"] > .ring {
+  opacity: 0;
+}
+
+.layer[data-down="1"] > .ring {
+  width: 28px;
+  height: 28px;
+}
+
+/* On always-dark sections (data-dark) both turn brass */
+.layer[data-dark="1"] > .dot {
+  background: var(--brass-300);
+}
+
+.layer[data-dark="1"] > .ring {
+  border-color: var(--brass-300);
+}
+
+/* -----------------------------
+   The ink drop and the splash on the order-list icon
+   ----------------------------- */
+.drop {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 16px;
+  height: 16px;
+  translate: -50% -50%;
+  border-radius: 50% 0 50% 50%;
+  background: var(--accent);
+}
+
+.splash {
+  animation: splash 600ms var(--ease);
+}
+
+@keyframes splash {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 45%, transparent);
+  }
+
+  to {
+    box-shadow: 0 0 0 16px color-mix(in oklab, var(--accent) 0%, transparent);
+  }
+}
