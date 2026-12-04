@@ -1,12 +1,8 @@
 # -----------------------------
-# IZZ AI service (Python). Dependencies are pinned in requirements.txt
-# (what Vercel installs); this file holds tool settings.
+# IZZ AI service (Python): tool settings only. Dependencies are pinned in
+# requirements.txt. No [project] table here: with one, Vercel installs from
+# this file instead and finds no dependencies (ModuleNotFoundError: fastapi).
 # -----------------------------
-[project]
-name = "izz-ai"
-version = "1.0.0"
-requires-python = ">=3.12"
-
 [tool.ruff]
 line-length = 110
 target-version = "py312"
