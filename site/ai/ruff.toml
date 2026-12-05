@@ -1,0 +1,14 @@
+# -----------------------------
+# Ruff settings for the AI service. Kept out of pyproject.toml on purpose:
+# when that file exists, Vercel installs from it and skips requirements.txt.
+# -----------------------------
+line-length = 110
+target-version = "py312"
+
+[lint]
+# pycodestyle (PEP 8), pyflakes, imports, naming, docstrings (PEP 257), modern syntax
+select = ["E", "W", "F", "I", "N", "D", "UP", "B"]
+ignore = ["D203", "D213"]
+
+[lint.per-file-ignores]
+"tests/*" = ["D"]
