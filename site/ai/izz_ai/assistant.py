@@ -22,6 +22,7 @@ import json
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from functools import lru_cache
+from itertools import zip_longest
 from typing import Any
 
 from openai import OpenAI
@@ -50,7 +51,8 @@ The search answers in groups:
 If exact is empty, say clearly and first that the shop has no such piece right now (for example: \
 "We don't have a brown jacket at the moment"), then offer the alternatives, preferring the same colour \
 in other categories. Never describe a product in a colour it isn't listed in.
-The customer sees cards for the products in `cards_shown`; talk about those.
+For an outfit or several pieces, call search_products once per piece.
+Cards appear for the products you name, so name the exact products you recommend.
 Never invent products, prices, colours, sizes, stock, discounts or delivery promises. Quote prices \
 exactly as the tool returns them.
 Offers: three_for_1000 means any 3 such pieces cost 1000 ₺; four_for_1000 means any 4 cost 1000 ₺; \
@@ -97,10 +99,29 @@ TOOLS: list[dict[str, Any]] = [
 
 @dataclass
 class Session:
-    """State of one assistant turn: the cards the last search chose."""
+    """State of one assistant turn: the cards each search chose, in search order."""
 
     locale: str
-    cards: list[dict[str, Any]] = field(default_factory=list)
+    searches: list[list[dict[str, Any]]] = field(default_factory=list)
+
+    def cards(self, reply: str = "") -> list[dict[str, Any]]:
+        """Cards for the turn: pieces the reply names first, then each search's best in turn.
+
+        Taking from every search in turn means an outfit ("black pants, white top")
+        shows both pieces instead of only the last search's results.
+        """
+        candidates: dict[int, dict[str, Any]] = {}
+        for rank in zip_longest(*self.searches):
+            for card in rank:
+                if card and card["id"] not in candidates:
+                    candidates[card["id"]] = card
+        text = reply.lower()
+        named = sorted(
+            (c for c in candidates.values() if c["name"] and c["name"].lower() in text),
+            key=lambda c: text.find(c["name"].lower()),
+        )
+        rest = [c for c in candidates.values() if c not in named]
+        return [{"id": c["id"], "skus": c["skus"]} for c in named + rest][:MAX_CARDS]
 
 
 @lru_cache(maxsize=1)
@@ -134,16 +155,21 @@ def run_tool(session: Session, name: str, arguments: str, embedder=embed) -> Any
     groups = catalog.search(
         embedder(args["query"]), args.get("category"), args.get("colour"), args.get("max_price")
     )
-    chosen = choose_cards(groups)
-    session.cards = [
-        {"id": p["id"], "skus": [v["sku"] for v in variants if v.get("sku")]} for p, variants in chosen
+    cards = [
+        {
+            "id": p["id"],
+            "name": catalog.pick(p.get("name"), session.locale),
+            "skus": [v["sku"] for v in variants if v.get("sku")],
+        }
+        for p, variants in choose_cards(groups)
     ]
+    session.searches.append(cards)
     return {
         **{
             key: [catalog.describe(p, session.locale, variants) for p, variants in value]
             for key, value in groups.items()
         },
-        "cards_shown": [card["id"] for card in session.cards],
+        "cards_shown": [card["id"] for card in cards],
     }
 
 
@@ -155,6 +181,7 @@ def stream_answer(messages: list[dict[str, str]], locale: str) -> Iterator[dict[
     session = Session(locale=locale)
     pending: list[dict[str, Any]] = [{"role": m["role"], "content": m["content"]} for m in messages]
     previous_id: str | None = None
+    reply: list[str] = []
 
     # Rounds are chained with previous_response_id, so each one only sends the new tool results.
     for _ in range(MAX_ROUNDS):
@@ -170,6 +197,7 @@ def stream_answer(messages: list[dict[str, str]], locale: str) -> Iterator[dict[
         )
         for event in stream:
             if event.type == "response.output_text.delta":
+                reply.append(event.delta)
                 yield {"type": "delta", "text": event.delta}
             elif event.type == "response.output_item.done" and event.item.type == "function_call":
                 calls.append(event.item)
@@ -187,8 +215,11 @@ def stream_answer(messages: list[dict[str, str]], locale: str) -> Iterator[dict[
             }
             for call in calls
         ]
-        yield {"type": "products", "items": session.cards}
+        yield {"type": "products", "items": session.cards()}
 
+    if session.searches:
+        # Now the reply is written: reorder so the pieces it names are the cards shown.
+        yield {"type": "products", "items": session.cards("".join(reply))}
     yield {"type": "done"}
 
 

@@ -99,7 +99,24 @@ def test_cards_prefer_exact_matches_then_same_colour() -> None:
         catalog.all_products = original  # type: ignore[assignment]
     assert result["exact"] == []
     assert result["cards_shown"] == [2, 3, 1]  # brown pieces first, then the jacket in other colours
-    assert session.cards[0] == {"id": 2, "skus": ["2-Dark brown"]}
+    assert session.cards()[0] == {"id": 2, "skus": ["2-Dark brown"]}
+
+
+def test_outfit_shows_every_search_and_the_pieces_the_reply_names_first() -> None:
+    session = assistant.Session(locale="en")
+    original = catalog.all_products
+    catalog.all_products = lambda: CATALOG  # type: ignore[assignment]
+    try:
+        for category in ("hoodie", "jacket"):  # one search per piece, like "black pants, white top"
+            args = json.dumps({"query": category, "category": category, "colour": None, "max_price": None})
+            assistant.run_tool(session, "search_products", args, embedder=lambda _: [1.0, 0.0])
+    finally:
+        catalog.all_products = original  # type: ignore[assignment]
+    # Each search gets cards in turn; the second search no longer replaces the first.
+    assert [c["id"] for c in session.cards()] == [2, 1, 4]
+    # The piece the reply recommends comes first, so the text and the cards agree.
+    assert [c["id"] for c in session.cards("Try the hoodie 4 with the jacket 1.")] == [4, 1, 2]
+    assert session.cards()[0] == {"id": 2, "skus": ["2-Dark brown", "2-Navy"]}  # no names leak to the store
 
 
 def test_price_limit_is_a_hard_filter() -> None:
